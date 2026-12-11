@@ -4,9 +4,6 @@
 	<script src="{{ versionedAsset('assets/js/jquery.min.js') }}"></script>
 	<script src="{{ versionedAsset('assets/plugins/simplebar/js/simplebar.min.js') }}"></script>
 	<script src="{{ versionedAsset('assets/plugins/metismenu/js/metisMenu.min.js') }}"></script>
-	<script src="{{ versionedAsset('assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js') }}"></script>
-	<script src="{{ versionedAsset('assets/plugins/vectormap/jquery-jvectormap-2.0.2.min.js') }}"></script>
-    <script src="{{ versionedAsset('assets/plugins/vectormap/jquery-jvectormap-world-mill-en.js') }}"></script>
 	<script src="{{ versionedAsset('assets/plugins/chartjs/js/chart.js') }}"></script>
 	<!-- Arzware interface helpers: command palette, chart defaults -->
 	<script src="{{ versionedAsset('arzware/js/arzware-ui.js') }}"></script>
