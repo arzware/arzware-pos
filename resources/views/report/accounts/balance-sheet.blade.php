@@ -197,7 +197,7 @@
     <script src="{{ versionedAsset('custom/js/accounts/balance-sheet-report.js') }}"></script>
     <script src="{{ versionedAsset('assets/plugins/jquery-treegrid/js/jquery.treegrid.min.js') }}"></script>
 
-    <script src="https://cdn.jsdelivr.net/gh/linways/table-to-excel@v1.0.4/dist/tableToExcel.js"></script>
+    <script src="{{ versionedAsset('arzware/vendor/table-to-excel/tableToExcel.js') }}"></script>
 
     <script type="text/javascript">
             $(document).ready(function() {
