@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'upgrade/**', 'security/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php:
+    name: PHP tests and checks
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          # phpunit.xml forces this name; tests refuse any database not ending in _testing
+          MARIADB_DATABASE: arzware_pos_testing
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_mysql, intl, gd, zip, exif
+          coverage: none
+
+      - name: Composer install
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      # The legacy code was never formatted with Pint: check the PHP files a
+      # pull request touches instead of reformatting the whole codebase at once.
+      - name: Code style (PHP files changed by the pull request)
+        if: github.event_name == 'pull_request'
+        run: |
+          files=$(git diff --name-only --diff-filter=ACMR "origin/${{ github.base_ref }}...HEAD" -- '*.php' | grep -v '^resources/views/' || true)
+          if [ -n "$files" ]; then vendor/bin/pint --test $files; else echo "No PHP files changed."; fi
+
+      - name: Static analysis (Larastan)
+        run: |
+          if [ -x vendor/bin/phpstan ]; then
+            vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+          else
+            echo "Larastan is not installed yet: it is added in the Composer phase (docs/UPGRADE.md)."
+          fi
+
+      - name: Tests (money regression, permission matrix, routes, queries, access control)
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_USERNAME: root
+          DB_PASSWORD: root
+        run: php artisan test
+
+      # Temporarily non-blocking: the current lock has known advisories
+      # (laravel/framework 10.48.16 is older than the CVE-2024-52301 fix in
+      # 10.48.23). The Composer phase (docs/UPGRADE.md) fixes them; then
+      # delete continue-on-error so a new advisory fails the build.
+      - name: Composer security audit
+        continue-on-error: true
+        run: composer audit --locked
+
+  assets:
+    name: Front-end dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: npm security audit
+        run: npm audit --audit-level=high
+      - name: Vite build
+        run: npx vite build
