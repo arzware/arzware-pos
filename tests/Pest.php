@@ -47,7 +47,33 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/**
+ * A signed-in-capable user with a fresh role holding exactly $permissions.
+ */
+function arzUser(array $permissions = [], ?string $roleName = null): \App\Models\User
 {
-    // ..
+    $role = \Spatie\Permission\Models\Role::create(['name' => $roleName ?? 'Role '.uniqid(), 'guard_name' => 'web']);
+    $role->syncPermissions(\Spatie\Permission\Models\Permission::whereIn('name', $permissions)->get());
+
+    $user = new \App\Models\User();
+    $user->forceFill([
+        'username' => 'user'.uniqid(),
+        'first_name' => 'Test',
+        'last_name' => 'User',
+        'email' => uniqid().'@example.test',
+        'password' => \Illuminate\Support\Facades\Hash::make('a-long-test-password'),
+        'role_id' => $role->id,
+        'status' => 1,
+        'is_allowed_all_warehouses' => 1,
+    ])->save();
+    $user->assignRole($role);
+    app(\Spatie\Permission\PermissionRegistrar::class)->forgetCachedPermissions();
+
+    return $user;
 }
+
+function arzAdmin(): \App\Models\User
+{
+    return \App\Models\User::where('username', 'admin')->firstOrFail();
+}
+

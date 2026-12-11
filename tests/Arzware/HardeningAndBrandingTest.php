@@ -22,32 +22,6 @@ beforeEach(function () {
     app(PermissionRegistrar::class)->forgetCachedPermissions();
 });
 
-function arzUser(array $permissions = [], ?string $roleName = null): User
-{
-    $role = Role::create(['name' => $roleName ?? 'Role '.uniqid(), 'guard_name' => 'web']);
-    $role->syncPermissions(Permission::whereIn('name', $permissions)->get());
-
-    $user = new User();
-    $user->forceFill([
-        'username' => 'user'.uniqid(),
-        'first_name' => 'Test',
-        'last_name' => 'User',
-        'email' => uniqid().'@example.test',
-        'password' => Hash::make('a-long-test-password'),
-        'role_id' => $role->id,
-        'status' => 1,
-        'is_allowed_all_warehouses' => 1,
-    ])->save();
-    $user->assignRole($role);
-    app(PermissionRegistrar::class)->forgetCachedPermissions();
-
-    return $user;
-}
-
-function arzAdmin(): User
-{
-    return User::where('username', 'admin')->firstOrFail();
-}
 
 it('shows Arzware POS on the sign-in page and no vendor or legacy branding', function () {
     $html = $this->get('/login')->assertOk()->getContent();
