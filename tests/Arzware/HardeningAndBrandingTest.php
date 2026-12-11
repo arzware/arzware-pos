@@ -186,3 +186,20 @@ it('renders the account pages one after another in the same process', function (
         $this->get($uri)->assertOk();
     }
 });
+
+it('produces the close-cash report as a PDF with mPDF', function () {
+    $admin = arzAdmin();
+    $id = DB::table('close_cash')->insertGetId([
+        'opening_balance' => 100, 'today_income' => 250.5, 'total_income' => 350.5,
+        'today_expenses' => 40, 'balance' => 310.5, 'created_by' => $admin->id,
+        'created_at' => now(), 'updated_at' => now(),
+    ]);
+
+    $response = $this->actingAs($admin)->get("/transaction/print/list-close-cash/{$id}/pdf")->assertOk();
+
+    expect($response->headers->get('Content-Type'))->toBe('application/pdf')
+        ->and($response->headers->get('Content-Disposition'))->toContain("close-cash-{$id}.pdf")
+        ->and(substr($response->getContent(), 0, 5))->toBe('%PDF-')
+        // DomPDF cannot shape Arabic: no PDF may be produced with it
+        ->and(file_get_contents(app_path('Http/Controllers/Transaction/CloseCashController.php')))->not->toContain('Barryvdh\\DomPDF')->not->toContain('Pdf::loadView');
+});
