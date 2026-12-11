@@ -1,0 +1,5637 @@
+[
+ {
+  "method": "GET|HEAD",
+  "uri": "/",
+  "name": null,
+  "action": "Closure",
+  "middleware": [
+   "web"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "_debugbar/assets/javascript",
+  "name": "debugbar.assets.js",
+  "action": "Barryvdh\\Debugbar\\Controllers\\AssetController@js",
+  "middleware": [
+   "Barryvdh\\Debugbar\\Middleware\\DebugbarEnabled",
+   "Closure"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "_debugbar/assets/stylesheets",
+  "name": "debugbar.assets.css",
+  "action": "Barryvdh\\Debugbar\\Controllers\\AssetController@css",
+  "middleware": [
+   "Barryvdh\\Debugbar\\Middleware\\DebugbarEnabled",
+   "Closure"
+  ]
+ },
+ {
+  "method": "DELETE",
+  "uri": "_debugbar/cache/{key}/{tags?}",
+  "name": "debugbar.cache.delete",
+  "action": "Barryvdh\\Debugbar\\Controllers\\CacheController@delete",
+  "middleware": [
+   "Barryvdh\\Debugbar\\Middleware\\DebugbarEnabled",
+   "Closure"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "_debugbar/clockwork/{id}",
+  "name": "debugbar.clockwork",
+  "action": "Barryvdh\\Debugbar\\Controllers\\OpenHandlerController@clockwork",
+  "middleware": [
+   "Barryvdh\\Debugbar\\Middleware\\DebugbarEnabled",
+   "Closure"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "_debugbar/open",
+  "name": "debugbar.openhandler",
+  "action": "Barryvdh\\Debugbar\\Controllers\\OpenHandlerController@handle",
+  "middleware": [
+   "Barryvdh\\Debugbar\\Middleware\\DebugbarEnabled",
+   "Closure"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "_debugbar/telescope/{id}",
+  "name": "debugbar.telescope",
+  "action": "Barryvdh\\Debugbar\\Controllers\\TelescopeController@show",
+  "middleware": [
+   "Barryvdh\\Debugbar\\Middleware\\DebugbarEnabled",
+   "Closure"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "_ignition/execute-solution",
+  "name": "ignition.executeSolution",
+  "action": "Spatie\\LaravelIgnition\\Http\\Controllers\\ExecuteSolutionController",
+  "middleware": [
+   "Spatie\\LaravelIgnition\\Http\\Middleware\\RunnableSolutionsEnabled"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "_ignition/health-check",
+  "name": "ignition.healthCheck",
+  "action": "Spatie\\LaravelIgnition\\Http\\Controllers\\HealthCheckController",
+  "middleware": [
+   "Spatie\\LaravelIgnition\\Http\\Middleware\\RunnableSolutionsEnabled"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "_ignition/update-config",
+  "name": "ignition.updateConfig",
+  "action": "Spatie\\LaravelIgnition\\Http\\Controllers\\UpdateConfigController",
+  "middleware": [
+   "Spatie\\LaravelIgnition\\Http\\Middleware\\RunnableSolutionsEnabled"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "account/create",
+  "name": "account.create",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:account.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "account/datatable-list",
+  "name": "account.datatable.list",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "account/delete",
+  "name": "account.delete",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:account.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "account/edit/{id}",
+  "name": "account.edit",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:account.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "account/group/create",
+  "name": "account.group.create",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountGroupController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:account.group.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "account/group/datatable-list",
+  "name": "account.group.datatable.list",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountGroupController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "account/group/delete",
+  "name": "account.group.delete",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountGroupController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:account.group.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "account/group/edit/{id}",
+  "name": "account.group.edit",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountGroupController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:account.group.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "account/group/list",
+  "name": "account.group.list",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountGroupController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:account.group.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "account/group/store",
+  "name": "account.group.store",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountGroupController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "account/group/update",
+  "name": "account.group.update",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountGroupController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "account/list",
+  "name": "account.list",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:account.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "account/store",
+  "name": "account.store",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "account/update",
+  "name": "account.update",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "api/user",
+  "name": null,
+  "action": "Closure",
+  "middleware": [
+   "api",
+   "App\\Http\\Middleware\\Authenticate:sanctum"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "app/getimage/{image_name?}",
+  "name": null,
+  "action": "Closure",
+  "middleware": [
+   "web"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "assigned-jobs/datatable-list",
+  "name": "assigned_jobs.datatable.list",
+  "action": "App\\Http\\Controllers\\AssignedJobController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "assigned-jobs/list",
+  "name": "assigned_jobs.list",
+  "action": "App\\Http\\Controllers\\AssignedJobController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:assigned_jobs.view"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "assigned-jobs/update",
+  "name": "assigned_jobs.update",
+  "action": "App\\Http\\Controllers\\AssignedJobController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "assigned-jobs/update/{id}",
+  "name": "assigned_jobs.edit",
+  "action": "App\\Http\\Controllers\\AssignedJobController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:assigned_jobs.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "carrier/create",
+  "name": "carrier.create",
+  "action": "App\\Http\\Controllers\\CarrierController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:carrier.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "carrier/datatable-list",
+  "name": "carrier.datatable.list",
+  "action": "App\\Http\\Controllers\\CarrierController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "carrier/delete",
+  "name": "carrier.delete",
+  "action": "App\\Http\\Controllers\\CarrierController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:carrier.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "carrier/edit/{id}",
+  "name": "carrier.edit",
+  "action": "App\\Http\\Controllers\\CarrierController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:carrier.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "carrier/list",
+  "name": "carrier.list",
+  "action": "App\\Http\\Controllers\\CarrierController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:carrier.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "carrier/store",
+  "name": "carrier.store",
+  "action": "App\\Http\\Controllers\\CarrierController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "carrier/update",
+  "name": "carrier.update",
+  "action": "App\\Http\\Controllers\\CarrierController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "company",
+  "name": "company",
+  "action": "App\\Http\\Controllers\\CompanyController@index",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:company.edit"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "company/general/update",
+  "name": "company.general.update",
+  "action": "App\\Http\\Controllers\\CompanyController@generalUpdate",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:company.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "company/getimage/{image_name?}",
+  "name": null,
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:company.edit"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "company/item/update",
+  "name": "company.item.update",
+  "action": "App\\Http\\Controllers\\CompanyController@itemUpdate",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:company.edit"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "company/module/update",
+  "name": "company.module.update",
+  "action": "App\\Http\\Controllers\\CompanyController@moduleUpdate",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:company.edit"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "company/prefix/update",
+  "name": "prefix.update",
+  "action": "App\\Http\\Controllers\\PrefixController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:company.edit"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "company/print/update",
+  "name": "company.print.update",
+  "action": "App\\Http\\Controllers\\CompanyController@printUpdate",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:company.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "company/signature/getimage/{image_name?}",
+  "name": null,
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:company.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "company/sponsers/getimage/{image_name?}",
+  "name": null,
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:company.edit"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "company/update",
+  "name": "company.update",
+  "action": "App\\Http\\Controllers\\CompanyController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:company.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "confirm-password",
+  "name": "password.confirm",
+  "action": "App\\Http\\Controllers\\Auth\\ConfirmablePasswordController@show",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "confirm-password",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Auth\\ConfirmablePasswordController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "currency/create",
+  "name": "currency.create",
+  "action": "App\\Http\\Controllers\\CurrencyController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:currency.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "currency/datatable-list",
+  "name": "currency.datatable.list",
+  "action": "App\\Http\\Controllers\\CurrencyController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "currency/delete",
+  "name": "currency.delete",
+  "action": "App\\Http\\Controllers\\CurrencyController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:currency.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "currency/edit/{id}",
+  "name": "currency.edit",
+  "action": "App\\Http\\Controllers\\CurrencyController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:currency.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "currency/list",
+  "name": "currency.list",
+  "action": "App\\Http\\Controllers\\CurrencyController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:currency.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "currency/store",
+  "name": "currency.store",
+  "action": "App\\Http\\Controllers\\CurrencyController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "currency/update",
+  "name": "currency.update",
+  "action": "App\\Http\\Controllers\\CurrencyController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "customer/create",
+  "name": "customer.create",
+  "action": "App\\Http\\Controllers\\CustomerController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:customer.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "customer/datatable-list",
+  "name": "customer.datatable.list",
+  "action": "App\\Http\\Controllers\\CustomerController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "customer/delete",
+  "name": "customer.delete",
+  "action": "App\\Http\\Controllers\\CustomerController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:customer.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "customer/edit/{id}",
+  "name": "customer.edit",
+  "action": "App\\Http\\Controllers\\CustomerController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:customer.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "customer/list",
+  "name": "customer.list",
+  "action": "App\\Http\\Controllers\\CustomerController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:customer.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "customer/store",
+  "name": "customer.store",
+  "action": "App\\Http\\Controllers\\CustomerController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "customer/update",
+  "name": "customer.update",
+  "action": "App\\Http\\Controllers\\CustomerController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "customize/edit",
+  "name": "customize.edit",
+  "action": "App\\Http\\Controllers\\CustomizationController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:customize.edit"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "customize/update",
+  "name": "customize.update",
+  "action": "App\\Http\\Controllers\\CustomizationController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:customize.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "dashboard",
+  "name": "dashboard",
+  "action": "App\\Http\\Controllers\\DashboardController@index",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "download-contact-sheet",
+  "name": "download-contact-sheet",
+  "action": "Closure",
+  "middleware": [
+   "web"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "download-item-sheet",
+  "name": "download-item-sheet",
+  "action": "Closure",
+  "middleware": [
+   "web"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "email/create",
+  "name": "email.create",
+  "action": "App\\Http\\Controllers\\EmailController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:email.create"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "email/delete",
+  "name": "email.template.delete",
+  "action": "App\\Http\\Controllers\\EmailTemplateController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:email.template.delete"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "email/send",
+  "name": "email.send",
+  "action": "App\\Http\\Controllers\\EmailController@send",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "email/template/create",
+  "name": "email.template.create",
+  "action": "App\\Http\\Controllers\\EmailTemplateController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:email.template.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "email/template/datatable-list",
+  "name": "email.template.datatable.list",
+  "action": "App\\Http\\Controllers\\EmailTemplateController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "email/template/edit/{id}",
+  "name": "email.template.edit",
+  "action": "App\\Http\\Controllers\\EmailTemplateController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:email.template.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "email/template/list",
+  "name": "email.template.list",
+  "action": "App\\Http\\Controllers\\EmailTemplateController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:email.template.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "email/template/store",
+  "name": "email.template.store",
+  "action": "App\\Http\\Controllers\\EmailTemplateController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "email/template/update",
+  "name": "email.template.update",
+  "action": "App\\Http\\Controllers\\EmailTemplateController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "email/verification-notification",
+  "name": "verification.send",
+  "action": "App\\Http\\Controllers\\Auth\\EmailVerificationNotificationController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Routing\\Middleware\\ThrottleRequests:6,1"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "expense/category/create",
+  "name": "expense.category.create",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseCategoryController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:expense.category.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "expense/category/datatable-list",
+  "name": "expense.category.datatable.list",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseCategoryController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "expense/category/delete",
+  "name": "expense.category.delete",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseCategoryController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:expense.category.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "expense/category/edit/{id}",
+  "name": "expense.category.edit",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseCategoryController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:expense.category.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "expense/category/list",
+  "name": "expense.category.list",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseCategoryController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:expense.category.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "expense/category/store",
+  "name": "expense.category.store",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseCategoryController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "expense/category/update",
+  "name": "expense.category.update",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseCategoryController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "expense/create",
+  "name": "expense.create",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:expense.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "expense/datatable-list",
+  "name": "expense.datatable.list",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "expense/delete",
+  "name": "expense.delete",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:expense.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "expense/edit/{id}",
+  "name": "expense.edit",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:expense.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "expense/expense-items-master/ajax/get-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseController@getAjaxSearchBarList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "expense/list",
+  "name": "expense.list",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:expense.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "expense/print/{id}",
+  "name": "expense.print",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseController@print",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:expense.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "expense/store",
+  "name": "expense.store",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "expense/subcategory/create",
+  "name": "expense.subcategory.create",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseSubcategoryController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:expense.subcategory.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "expense/subcategory/datatable-list",
+  "name": "expense.subcategory.datatable.list",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseSubcategoryController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "expense/subcategory/delete",
+  "name": "expense.subcategory.delete",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseSubcategoryController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:expense.subcategory.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "expense/subcategory/edit/{id}",
+  "name": "expense.subcategory.edit",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseSubcategoryController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:expense.subcategory.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "expense/subcategory/list",
+  "name": "expense.subcategory.list",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseSubcategoryController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:expense.subcategory.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "expense/subcategory/store",
+  "name": "expense.subcategory.store",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseSubcategoryController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "expense/subcategory/update",
+  "name": "expense.subcategory.update",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseSubcategoryController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "expense/update",
+  "name": "expense.update",
+  "action": "App\\Http\\Controllers\\Expenses\\ExpenseController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "fevicon/{image_name?}",
+  "name": null,
+  "action": "Closure",
+  "middleware": [
+   "web"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "forgot-password",
+  "name": "password.request",
+  "action": "App\\Http\\Controllers\\Auth\\PasswordResetLinkController@create",
+  "middleware": [
+   "web",
+   "installationStatus",
+   "App\\Http\\Middleware\\RedirectIfAuthenticated"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "forgot-password",
+  "name": "password.email",
+  "action": "App\\Http\\Controllers\\Auth\\PasswordResetLinkController@store",
+  "middleware": [
+   "web",
+   "installationStatus",
+   "App\\Http\\Middleware\\RedirectIfAuthenticated"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "import/items",
+  "name": "import.items",
+  "action": "App\\Http\\Controllers\\ImportController@items",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:import.item"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "import/items/upload",
+  "name": "import.items.upload",
+  "action": "App\\Http\\Controllers\\ImportController@importItems",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "import/party",
+  "name": "import.party",
+  "action": "App\\Http\\Controllers\\ImportController@parties",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:import.party"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "import/party/upload",
+  "name": "import.party.upload",
+  "action": "App\\Http\\Controllers\\ImportController@importParties",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "install",
+  "name": "LaravelInstaller::welcome",
+  "action": "RachidLaasri\\LaravelInstaller\\Controllers\\WelcomeController@welcome",
+  "middleware": [
+   "web",
+   "install"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "install/database",
+  "name": "LaravelInstaller::database",
+  "action": "RachidLaasri\\LaravelInstaller\\Controllers\\DatabaseController@database",
+  "middleware": [
+   "web",
+   "install"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "install/environment",
+  "name": "LaravelInstaller::environment",
+  "action": "RachidLaasri\\LaravelInstaller\\Controllers\\EnvironmentController@environmentMenu",
+  "middleware": [
+   "web",
+   "install"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "install/environment/saveWizard",
+  "name": "LaravelInstaller::environmentSaveWizard",
+  "action": "RachidLaasri\\LaravelInstaller\\Controllers\\EnvironmentController@saveWizard",
+  "middleware": [
+   "web",
+   "install"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "install/environment/wizard",
+  "name": "LaravelInstaller::environmentWizard",
+  "action": "RachidLaasri\\LaravelInstaller\\Controllers\\EnvironmentController@environmentWizard",
+  "middleware": [
+   "web",
+   "install"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "install/final",
+  "name": "LaravelInstaller::final",
+  "action": "RachidLaasri\\LaravelInstaller\\Controllers\\FinalController@finish",
+  "middleware": [
+   "web",
+   "install"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "install/permissions",
+  "name": "LaravelInstaller::permissions",
+  "action": "RachidLaasri\\LaravelInstaller\\Controllers\\PermissionsController@permissions",
+  "middleware": [
+   "web",
+   "install"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "install/requirements",
+  "name": "LaravelInstaller::requirements",
+  "action": "RachidLaasri\\LaravelInstaller\\Controllers\\RequirementsController@requirements",
+  "middleware": [
+   "web",
+   "install"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/ajax/get-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Items\\ItemController@getAjaxItemSearchBarList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/ajax/pos/item-grid/get-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Items\\ItemController@getAjaxItemSearchPOSList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/batch/select2/ajax/get-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Items\\ItemController@getAjaxItemBatchSearchBarList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/batch/stock/ajax/get-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Items\\ItemController@getAjaxItemBatchStockList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/brand/create",
+  "name": "item.brand.create",
+  "action": "App\\Http\\Controllers\\Items\\BrandController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:item.brand.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/brand/datatable-list",
+  "name": "item.brand.datatable.list",
+  "action": "App\\Http\\Controllers\\Items\\BrandController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "item/brand/delete",
+  "name": "item.brand.delete",
+  "action": "App\\Http\\Controllers\\Items\\BrandController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:item.brand.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/brand/edit/{id}",
+  "name": "item.brand.edit",
+  "action": "App\\Http\\Controllers\\Items\\BrandController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:item.brand.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/brand/list",
+  "name": "item.brand.list",
+  "action": "App\\Http\\Controllers\\Items\\BrandController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:item.brand.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/brand/select2/ajax/get-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Items\\BrandController@getAjaxSearchBarList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "item/brand/store",
+  "name": "item.brand.store",
+  "action": "App\\Http\\Controllers\\Items\\BrandController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "item/brand/update",
+  "name": "item.brand.update",
+  "action": "App\\Http\\Controllers\\Items\\BrandController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/category/create",
+  "name": "item.category.create",
+  "action": "App\\Http\\Controllers\\Items\\ItemCategoryController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:item.category.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/category/datatable-list",
+  "name": "item.category.datatable.list",
+  "action": "App\\Http\\Controllers\\Items\\ItemCategoryController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "item/category/delete",
+  "name": "item.category.delete",
+  "action": "App\\Http\\Controllers\\Items\\ItemCategoryController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:item.category.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/category/edit/{id}",
+  "name": "item.category.edit",
+  "action": "App\\Http\\Controllers\\Items\\ItemCategoryController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:item.category.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/category/list",
+  "name": "item.category.list",
+  "action": "App\\Http\\Controllers\\Items\\ItemCategoryController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:item.category.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "item/category/store",
+  "name": "item.category.store",
+  "action": "App\\Http\\Controllers\\Items\\ItemCategoryController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "item/category/update",
+  "name": "item.category.update",
+  "action": "App\\Http\\Controllers\\Items\\ItemCategoryController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/create",
+  "name": "item.create",
+  "action": "App\\Http\\Controllers\\Items\\ItemController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:item.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/datatable-list",
+  "name": "item.datatable.list",
+  "action": "App\\Http\\Controllers\\Items\\ItemController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "item/delete",
+  "name": "item.delete",
+  "action": "App\\Http\\Controllers\\Items\\ItemController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:item.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/edit/{id}",
+  "name": "item.edit",
+  "action": "App\\Http\\Controllers\\Items\\ItemController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:item.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/generate/barcode",
+  "name": "generate.barcode",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:generate.barcode"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/generate/labels",
+  "name": "generate.labels",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:generate.barcode"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/getimage/thumbnail/{image_name?}",
+  "name": null,
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/getimage/{image_name?}",
+  "name": null,
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/list",
+  "name": "item.list",
+  "action": "App\\Http\\Controllers\\Items\\ItemController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:item.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/low-stock-count",
+  "name": "items.low-stock-count",
+  "action": "App\\Http\\Controllers\\Items\\ItemController@lowStockCount",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:item.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/select2/ajax/get-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Items\\ItemController@getAjaxSearchBarList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/serial/select2/ajax/get-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Items\\ItemController@getAjaxItemSerialSearchBarList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/serial/stock/ajax/get-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Items\\ItemController@getAjaxItemSerialIMEISearchBarList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "item/store",
+  "name": "item.store",
+  "action": "App\\Http\\Controllers\\Items\\ItemController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/transaction-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Items\\ItemTransactionController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "item/transaction/{id}",
+  "name": "item.transaction.list",
+  "action": "App\\Http\\Controllers\\Items\\ItemTransactionController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:item.view"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "item/update",
+  "name": "item.update",
+  "action": "App\\Http\\Controllers\\Items\\ItemController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "language/create",
+  "name": "language.create",
+  "action": "App\\Http\\Controllers\\LanguageController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:language.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "language/datatable-list",
+  "name": "language.datatable.list",
+  "action": "App\\Http\\Controllers\\LanguageController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "language/delete",
+  "name": "language.delete",
+  "action": "App\\Http\\Controllers\\LanguageController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:language.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "language/edit/{id}",
+  "name": "language.edit",
+  "action": "App\\Http\\Controllers\\LanguageController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:language.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "language/list",
+  "name": "language.list",
+  "action": "App\\Http\\Controllers\\LanguageController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:language.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "language/store",
+  "name": "language.store",
+  "action": "App\\Http\\Controllers\\LanguageController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "language/switch/{id}",
+  "name": "language.switch",
+  "action": "App\\Http\\Controllers\\LanguageController@switchLanguage",
+  "middleware": [
+   "web"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "language/update",
+  "name": "language.update",
+  "action": "App\\Http\\Controllers\\LanguageController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "login",
+  "name": "login",
+  "action": "App\\Http\\Controllers\\Auth\\AuthenticatedSessionController@create",
+  "middleware": [
+   "web",
+   "installationStatus",
+   "App\\Http\\Middleware\\RedirectIfAuthenticated"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "login",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Auth\\AuthenticatedSessionController@store",
+  "middleware": [
+   "web",
+   "installationStatus",
+   "App\\Http\\Middleware\\RedirectIfAuthenticated"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "logout",
+  "name": "logout",
+  "action": "App\\Http\\Controllers\\Auth\\AuthenticatedSessionController@destroy",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "migrate/db",
+  "name": "migrate",
+  "action": "App\\Http\\Controllers\\AppSettingsController@migrate",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:app.settings.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "noimage",
+  "name": null,
+  "action": "Closure",
+  "middleware": [
+   "web"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "order/create",
+  "name": "order.create",
+  "action": "App\\Http\\Controllers\\OrderController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:order.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "order/datatable-list",
+  "name": "order.datatable.list",
+  "action": "App\\Http\\Controllers\\OrderController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "order/delete",
+  "name": "order.delete",
+  "action": "App\\Http\\Controllers\\OrderController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:order.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "order/edit/{id}",
+  "name": "order.edit",
+  "action": "App\\Http\\Controllers\\OrderController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:order.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "order/get_service_order_records",
+  "name": null,
+  "action": "App\\Http\\Controllers\\OrderController@getOrderRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "order/list",
+  "name": "order.list",
+  "action": "App\\Http\\Controllers\\OrderController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:order.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "order/payment/delete",
+  "name": "order.payment.delete",
+  "action": "App\\Http\\Controllers\\OrderController@deletePayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:order.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "order/receipt/{id}",
+  "name": "order.receipt",
+  "action": "App\\Http\\Controllers\\OrderController@receipt",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:order.create, order.edit, order.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "order/store",
+  "name": "order.store",
+  "action": "App\\Http\\Controllers\\OrderController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "order/timeline/{id}",
+  "name": "order.timeline",
+  "action": "App\\Http\\Controllers\\OrderController@timeline",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:order.create, order.edit, order.view"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "order/update",
+  "name": "order.update",
+  "action": "App\\Http\\Controllers\\OrderController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "party/ajax/get-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Party\\PartyController@getAjaxSearchBarList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "party/delete",
+  "name": "party.delete",
+  "action": "App\\Http\\Controllers\\Party\\PartyController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "App\\Http\\Middleware\\CheckPartyTypePermission"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "party/due-payment/get-records/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Party\\PartyTransactionController@getDueRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "party/payment-delete/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Party\\PartyTransactionController@deletePartyPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "App\\Http\\Middleware\\CheckPartyTypePermission"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "party/payment-history/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Party\\PartyTransactionController@getPartyPaymentHistoryData",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "App\\Http\\Middleware\\CheckPartyTypePermission"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "party/payment-receipt/pdf/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Party\\PartyTransactionController@pdfPartyPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "App\\Http\\Middleware\\CheckPartyTypePermission"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "party/payment-receipt/print/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Party\\PartyTransactionController@printPartyPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "App\\Http\\Middleware\\CheckPartyTypePermission"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "party/payment/store",
+  "name": "store.party.payment",
+  "action": "App\\Http\\Controllers\\Party\\PartyTransactionController@storePartyPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "party/payment/{partyType}/{id}",
+  "name": "party.payment.create",
+  "action": "App\\Http\\Controllers\\Party\\PartyTransactionController@partyPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "App\\Http\\Middleware\\CheckPartyTypePermission"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "party/store",
+  "name": "party.store",
+  "action": "App\\Http\\Controllers\\Party\\PartyController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "party/transaction-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Party\\PartyTransactionController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "party/update",
+  "name": "party.update",
+  "action": "App\\Http\\Controllers\\Party\\PartyController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "party/{partyType}/create",
+  "name": "party.create",
+  "action": "App\\Http\\Controllers\\Party\\PartyController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "App\\Http\\Middleware\\CheckPartyTypePermission"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "party/{partyType}/datatable-list",
+  "name": "party.datatable.list",
+  "action": "App\\Http\\Controllers\\Party\\PartyController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "party/{partyType}/edit/{id}",
+  "name": "party.edit",
+  "action": "App\\Http\\Controllers\\Party\\PartyController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "App\\Http\\Middleware\\CheckPartyTypePermission"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "party/{partyType}/list",
+  "name": "party.list",
+  "action": "App\\Http\\Controllers\\Party\\PartyController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "App\\Http\\Middleware\\CheckPartyTypePermission"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "party/{partyType}/transaction/{id}",
+  "name": "party.transaction.list",
+  "action": "App\\Http\\Controllers\\Party\\PartyTransactionController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "App\\Http\\Middleware\\CheckPartyTypePermission"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "password",
+  "name": "password.update",
+  "action": "App\\Http\\Controllers\\Auth\\PasswordController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment-type/ajax/get-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\PaymentTypesController@getAjaxSearchBarList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment-type/create",
+  "name": "payment.type.create",
+  "action": "App\\Http\\Controllers\\PaymentTypesController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:payment.type.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment-type/datatable-list",
+  "name": "payment.type.datatable.list",
+  "action": "App\\Http\\Controllers\\PaymentTypesController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "payment-type/delete",
+  "name": "payment.type.delete",
+  "action": "App\\Http\\Controllers\\PaymentTypesController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:payment.type.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment-type/edit/{id}",
+  "name": "payment.type.edit",
+  "action": "App\\Http\\Controllers\\PaymentTypesController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:payment.type.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment-type/list",
+  "name": "payment.types.list",
+  "action": "App\\Http\\Controllers\\PaymentTypesController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:payment.type.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "payment-type/store",
+  "name": "payment.type.store",
+  "action": "App\\Http\\Controllers\\PaymentTypesController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "payment-type/update",
+  "name": "payment.type.update",
+  "action": "App\\Http\\Controllers\\PaymentTypesController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/in",
+  "name": "sale.payment.in",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/in/datatable-list",
+  "name": "sale.invoice.payment.datatable.list",
+  "action": "App\\Http\\Controllers\\Payment\\SalePaymentController@datatableSaleBillPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/out",
+  "name": "purchase.payment.out",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/out/datatable-list",
+  "name": "purchase.bill.payment.datatable.list",
+  "action": "App\\Http\\Controllers\\Payment\\PurchasePaymentController@datatablePurchaseBillPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/purchase-bill/delete/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Payment\\PurchasePaymentController@deletePurchaseBillPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/purchase-bill/get/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Payment\\PurchasePaymentController@getPurchaseBillPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/purchase-bill/history/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Payment\\PurchasePaymentController@getPurchaseBillPaymentHistory",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/purchase-bill/pdf/{id}",
+  "name": "purchase.bill.payment.pdf",
+  "action": "App\\Http\\Controllers\\Payment\\PurchasePaymentController@pdfPurchaseBillPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/purchase-bill/print/{id}",
+  "name": "purchase.bill.payment.print",
+  "action": "App\\Http\\Controllers\\Payment\\PurchasePaymentController@printPurchaseBillPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "payment/purchase-bill/store",
+  "name": "store.purchase.bill.payment",
+  "action": "App\\Http\\Controllers\\Payment\\PurchasePaymentController@storePurchaseBillPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/purchase-order/delete/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Payment\\PurchaseOrderPaymentController@deletePurchaseOrderPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/purchase-return/delete/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Payment\\PurchaseReturnPaymentController@deletePurchaseReturnPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.return.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/purchase-return/get/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Payment\\PurchaseReturnPaymentController@getPurchaseReturnPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.return.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/purchase-return/history/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Payment\\PurchaseReturnPaymentController@getPurchaseReturnPaymentHistory",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.return.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/purchase-return/pdf/{id}",
+  "name": "purchase.return.payment.pdf",
+  "action": "App\\Http\\Controllers\\Payment\\PurchaseReturnPaymentController@pdfPurchaseReturnPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.return.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/purchase-return/print/{id}",
+  "name": "purchase.return.payment.print",
+  "action": "App\\Http\\Controllers\\Payment\\PurchaseReturnPaymentController@printPurchaseReturnPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.return.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "payment/purchase-return/store",
+  "name": "store.purchase.return.payment",
+  "action": "App\\Http\\Controllers\\Payment\\PurchaseReturnPaymentController@storePurchaseReturnPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/quotation/delete/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Payment\\QuotationPaymentController@deleteQuotationPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.quotation.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/sale-invoice/delete/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Payment\\SalePaymentController@deleteSaleBillPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/sale-invoice/get/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Payment\\SalePaymentController@getSaleBillPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/sale-invoice/history/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Payment\\SalePaymentController@getSaleBillPaymentHistory",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/sale-invoice/pdf/{id}",
+  "name": "sale.invoice.payment.pdf",
+  "action": "App\\Http\\Controllers\\Payment\\SalePaymentController@pdfSaleBillPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/sale-invoice/print/{id}",
+  "name": "sale.invoice.payment.print",
+  "action": "App\\Http\\Controllers\\Payment\\SalePaymentController@printSaleBillPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "payment/sale-invoice/store",
+  "name": "store.sale.invoice.payment",
+  "action": "App\\Http\\Controllers\\Payment\\SalePaymentController@storeSaleBillPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/sale-order/delete/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Payment\\SaleOrderPaymentController@deleteSaleOrderPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/sale-return/delete/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Payment\\SaleReturnPaymentController@deleteSaleReturnPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.return.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/sale-return/get/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Payment\\SaleReturnPaymentController@getSaleReturnPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.return.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/sale-return/history/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Payment\\SaleReturnPaymentController@getSaleReturnPaymentHistory",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.return.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/sale-return/pdf/{id}",
+  "name": "sale.return.payment.pdf",
+  "action": "App\\Http\\Controllers\\Payment\\SaleReturnPaymentController@pdfSaleReturnPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.return.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "payment/sale-return/print/{id}",
+  "name": "sale.return.payment.print",
+  "action": "App\\Http\\Controllers\\Payment\\SaleReturnPaymentController@printSaleReturnPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.return.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "payment/sale-return/store",
+  "name": "store.sale.return.payment",
+  "action": "App\\Http\\Controllers\\Payment\\SaleReturnPaymentController@storeSaleReturnPayment",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "pos",
+  "name": "pos.create",
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@posCreate",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "pos/print/{id}",
+  "name": "sale.invoice.pos.print",
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@posPrint",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "pos/save-sorting-preference",
+  "name": "pos.saveSortingPreference",
+  "action": "App\\Http\\Controllers\\POSController@saveSortingPreference",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "profile",
+  "name": "user.profile",
+  "action": "App\\Http\\Controllers\\ProfileController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:profile.edit"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "profile/password",
+  "name": "user.profile.password",
+  "action": "App\\Http\\Controllers\\ProfileController@updatePassword",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:profile.edit"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "profile/update",
+  "name": "user.profile.update",
+  "action": "App\\Http\\Controllers\\ProfileController@updateProfile",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:profile.edit"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "purchase/bill/convert-to/purchase/save",
+  "name": "purchase-order.to.purchase.save",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/bill/convert/{id}",
+  "name": "purchase.bill.convert",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseController@convertToPurchase",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/bill/create",
+  "name": "purchase.bill.create",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/bill/datatable-list",
+  "name": "purchase.bill.datatable.list",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "purchase/bill/delete",
+  "name": "purchase.bill.delete",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/bill/details/{id}",
+  "name": "purchase.bill.details",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseController@details",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/bill/edit/{id}",
+  "name": "purchase.bill.edit",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/bill/email/get-content/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseController@getEmailContent",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/bill/list",
+  "name": "purchase.bill.list",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/bill/pdf/{id}",
+  "name": "purchase.bill.pdf",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseController@generatePdf",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/bill/print/{id}",
+  "name": "purchase.bill.print",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseController@print",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/bill/purchased-items/{partyId}/{itemId?}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseController@getPurchasedItemsData",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/bill/sms/get-content/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseController@getSMSContent",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.create"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "purchase/bill/store",
+  "name": "purchase.bill.store",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/bill/thermal-print/{id}",
+  "name": "purchase.bill.thermal-print",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseController@thermalPrint",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.bill.view"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "purchase/bill/update",
+  "name": "purchase.bill.update",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/order/create",
+  "name": "purchase.order.create",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseOrderController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.order.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/order/datatable-list",
+  "name": "purchase.order.datatable.list",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseOrderController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "purchase/order/delete",
+  "name": "purchase.order.delete",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseOrderController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.order.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/order/details/{id}",
+  "name": "purchase.order.details",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseOrderController@details",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.order.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/order/edit/{id}",
+  "name": "purchase.order.edit",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseOrderController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.order.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/order/email/get-content/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseOrderController@getEmailContent",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.order.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/order/list",
+  "name": "purchase.order.list",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseOrderController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.order.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/order/pdf/{id}",
+  "name": "purchase.order.pdf",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseOrderController@generatePdf",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.order.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/order/print/{id}",
+  "name": "purchase.order.print",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseOrderController@print",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.order.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/order/sms/get-content/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseOrderController@getSMSContent",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.order.create"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "purchase/order/store",
+  "name": "purchase.order.store",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseOrderController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "purchase/order/update",
+  "name": "purchase.order.update",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseOrderController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "purchase/return/convert-from/purchase-bill/save",
+  "name": "purchase.to.purchase.return.save",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseReturnController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/return/convert/{id}",
+  "name": "purchase.return.convert",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseReturnController@convertToPurchaseReturn",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.return.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/return/create",
+  "name": "purchase.return.create",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseReturnController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.return.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/return/datatable-list",
+  "name": "purchase.return.datatable.list",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseReturnController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "purchase/return/delete",
+  "name": "purchase.return.delete",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseReturnController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.return.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/return/details/{id}",
+  "name": "purchase.return.details",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseReturnController@details",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.return.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/return/edit/{id}",
+  "name": "purchase.return.edit",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseReturnController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.return.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/return/email/get-content/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseReturnController@getEmailContent",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.return.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/return/list",
+  "name": "purchase.return.list",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseReturnController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.return.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/return/pdf/{id}",
+  "name": "purchase.return.pdf",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseReturnController@generatePdf",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.return.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/return/print/{id}",
+  "name": "purchase.return.print",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseReturnController@print",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.return.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "purchase/return/sms/get-content/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseReturnController@getSMSContent",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.return.create"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "purchase/return/store",
+  "name": "purchase.return.store",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseReturnController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "purchase/return/update",
+  "name": "purchase.return.update",
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseReturnController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "quotation/create",
+  "name": "sale.quotation.create",
+  "action": "App\\Http\\Controllers\\Sale\\QuotationController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.quotation.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "quotation/datatable-list",
+  "name": "sale.quotation.datatable.list",
+  "action": "App\\Http\\Controllers\\Sale\\QuotationController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "quotation/delete",
+  "name": "sale.quotation.delete",
+  "action": "App\\Http\\Controllers\\Sale\\QuotationController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.quotation.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "quotation/details/{id}",
+  "name": "sale.quotation.details",
+  "action": "App\\Http\\Controllers\\Sale\\QuotationController@details",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.quotation.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "quotation/edit/{id}",
+  "name": "sale.quotation.edit",
+  "action": "App\\Http\\Controllers\\Sale\\QuotationController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.quotation.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "quotation/email/get-content/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Sale\\QuotationController@getEmailContent",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.quotation.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "quotation/list",
+  "name": "sale.quotation.list",
+  "action": "App\\Http\\Controllers\\Sale\\QuotationController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.quotation.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "quotation/pdf/{id}",
+  "name": "sale.quotation.pdf",
+  "action": "App\\Http\\Controllers\\Sale\\QuotationController@generatePdf",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.quotation.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "quotation/print/{id}",
+  "name": "sale.quotation.print",
+  "action": "App\\Http\\Controllers\\Sale\\QuotationController@print",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.quotation.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "quotation/sms/get-content/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Sale\\QuotationController@getSMSContent",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.quotation.create"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "quotation/store",
+  "name": "sale.quotation.store",
+  "action": "App\\Http\\Controllers\\Sale\\QuotationController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "quotation/update",
+  "name": "sale.quotation.update",
+  "action": "App\\Http\\Controllers\\Sale\\QuotationController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "register",
+  "name": "register",
+  "action": "App\\Http\\Controllers\\Auth\\RegisteredUserController@create",
+  "middleware": [
+   "web",
+   "installationStatus",
+   "App\\Http\\Middleware\\RedirectIfAuthenticated"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "register",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Auth\\RegisteredUserController@store",
+  "middleware": [
+   "web",
+   "installationStatus",
+   "App\\Http\\Middleware\\RedirectIfAuthenticated"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/account/balance-sheet",
+  "name": "report.balance_sheet",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountController@viewBalanceSheetReport",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.balance_sheet"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/account/balance-sheet/get-records",
+  "name": "report.account.balance-sheet.ajax",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountController@getAccountBalanceSheetRecordsForReport",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/account/trial-balance",
+  "name": "report.trial_balance",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountController@viewTrialSheetReport",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.trial_balance"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/account/trial-balance/get-records",
+  "name": "report.account.trial-balance.ajax",
+  "action": "App\\Http\\Controllers\\Accounts\\AccountController@getAccountTrialBalanceRecordsForReport",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/api/account-tree",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Accounts\\AccountController@getTreeData",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/customer/due",
+  "name": "report.customer.due.payment",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.customer.due.payment"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/customer/due/get-records",
+  "name": "report.customer.due.payment.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\CustomerReportController@getDuePaymentsRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/expense",
+  "name": "report.expense",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.expense"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/expense/get-records",
+  "name": "report.expense.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\ExpenseTransactionReportController@getExpenseRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/expense/item",
+  "name": "report.expense.item",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.expense.item"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/expense/item/get-records",
+  "name": "report.expense.item.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\ExpenseTransactionReportController@getExpenseItemRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/expense/payment",
+  "name": "report.expense.payment",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.expense.payment"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/expense/payment/get-records",
+  "name": "report.expense.payment.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\ExpenseTransactionReportController@getExpensePaymentRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/expired/item",
+  "name": "report.expired.item",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.expired.item"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/expired/item/get-records",
+  "name": "report.expired.item.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\ItemTransactionReportController@getExpiredItemRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/gstr-1",
+  "name": "report.gstr-1",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.gstr-1"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/gstr-1/get-records",
+  "name": "report.gstr-1.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\GstReportController@getGstr1Records",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/gstr-2",
+  "name": "report.gstr-2",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.gstr-2"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/gstr-2/get-records",
+  "name": "report.gstr-2.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\GstReportController@getGstr2Records",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/item-transaction/batch",
+  "name": "report.item.transaction.batch",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.item.transaction.batch"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/item-transaction/batch/get-records",
+  "name": "report.item.transaction.batch.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\ItemTransactionReportController@getBatchWiseTransactionRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/item-transaction/general",
+  "name": "report.item.transaction.general",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.item.transaction.general"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/item-transaction/general/get-records",
+  "name": "report.item.transaction.general.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\ItemTransactionReportController@getGeneralTransactionRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/item-transaction/serial",
+  "name": "report.item.transaction.serial",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.item.transaction.serial"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/item-transaction/serial/get-records",
+  "name": "report.item.transaction.serial.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\ItemTransactionReportController@getSerialWiseTransactionRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/job-status",
+  "name": "report.job.status",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.job.status"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/job-status/get-records",
+  "name": "report.job.status.ajax",
+  "action": "App\\Http\\Controllers\\ScheduleController@getJobStatusRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/order",
+  "name": "report.order",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.order"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/order/get-orders",
+  "name": "report.order.ajax",
+  "action": "App\\Http\\Controllers\\OrderController@getOrderRecordsForReport",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/order/payment",
+  "name": "report.order.payment",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.order.payment"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/order/payment/get-records",
+  "name": "report.order.payment.ajax",
+  "action": "App\\Http\\Controllers\\OrderController@getOrderPaymentRecordsForReport",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/profit-and-loss",
+  "name": "report.profit_and_loss",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.profit_and_loss"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/profit-and-loss/get-records",
+  "name": "report.profit_and_loss.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\ProfitReportController@getProfitRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/purchase",
+  "name": "report.purchase",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.purchase"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/purchase/get-records",
+  "name": "report.purchase.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\PurchaseTransactionReportController@getPurchaseRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/purchase/item",
+  "name": "report.purchase.item",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.purchase.item"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/purchase/item/get-records",
+  "name": "report.purchase.item.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\PurchaseTransactionReportController@getPurchaseItemRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/purchase/payment",
+  "name": "report.purchase.payment",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.purchase.payment"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/purchase/payment/get-records",
+  "name": "report.purchase.payment.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\PurchaseTransactionReportController@getPurchasePaymentRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/reorder/item",
+  "name": "report.reorder.item",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.reorder.item"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/reorder/item/get-records",
+  "name": "report.reorder.item.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\ItemTransactionReportController@getReorderItemRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/sale",
+  "name": "report.sale",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.sale"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/sale/get-records",
+  "name": "report.sale.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\SaleTransactionReportController@getSaleRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/sale/item",
+  "name": "report.sale.item",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.sale.item"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/sale/item/get-records",
+  "name": "report.sale.item.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\SaleTransactionReportController@getSaleItemRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/sale/payment",
+  "name": "report.sale.payment",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.sale.payment"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/sale/payment/get-records",
+  "name": "report.sale.payment.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\SaleTransactionReportController@getSalePaymentRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/stock-report/batch",
+  "name": "report.stock_report.item.batch",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.stock_report.item.batch"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/stock-report/batch/get-records",
+  "name": "report.stock_report.item.batch.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\StockReportController@getBatchWiseStockRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/stock-report/general",
+  "name": "report.stock_report.item.general",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.stock_report.item.general"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/stock-report/general/get-records",
+  "name": "report.stock_report.item.general.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\StockReportController@getGeneralStockRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/stock-report/serial",
+  "name": "report.stock_report.item.serial",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.stock_report.item.serial"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/stock-report/serial/get-records",
+  "name": "report.stock_report.item.serial.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\StockReportController@getSerialWiseStockRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/stock-transfer",
+  "name": "report.stock_transfer",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.stock_transfer"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/stock-transfer/get-records",
+  "name": "report.stock_transfer.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\StockTransferReportController@getStockTransferRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/stock-transfer/item",
+  "name": "report.stock_transfer.item",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.stock_transfer.item"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/stock-transfer/item/get-records",
+  "name": "report.stock_transfer.item.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\StockTransferReportController@getStockTransferItemRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/supplier/due",
+  "name": "report.supplier.due.payment",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.supplier.due.payment"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/supplier/due/get-records",
+  "name": "report.supplier.due.payment.ajax",
+  "action": "App\\Http\\Controllers\\Reports\\SupplierReportController@getDuePaymentsRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/transaction/bank-statement",
+  "name": "report.transaction.bank-statement",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.transaction.bank-statement"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/transaction/bank-statement/get-records",
+  "name": "report.transaction.bank-statement.ajax",
+  "action": "App\\Http\\Controllers\\Transaction\\BankController@getBankStatementRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "report/transaction/cashflow",
+  "name": "report.transaction.cashflow",
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:report.transaction.cashflow"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "report/transaction/cashflow/get-records",
+  "name": "report.transaction.cashflow.ajax",
+  "action": "App\\Http\\Controllers\\Transaction\\CashController@getCashflowRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "reset-password",
+  "name": "password.store",
+  "action": "App\\Http\\Controllers\\Auth\\NewPasswordController@store",
+  "middleware": [
+   "web",
+   "installationStatus",
+   "App\\Http\\Middleware\\RedirectIfAuthenticated"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "reset-password/{token}",
+  "name": "password.reset",
+  "action": "App\\Http\\Controllers\\Auth\\NewPasswordController@create",
+  "middleware": [
+   "web",
+   "installationStatus",
+   "App\\Http\\Middleware\\RedirectIfAuthenticated"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "role-and-permission/group/create",
+  "name": "permission.group.create",
+  "action": "App\\Http\\Controllers\\UserPermissionsGroupController@createGroup",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:permission.group.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "role-and-permission/group/datatable-list",
+  "name": "permission.group.datatable.list",
+  "action": "App\\Http\\Controllers\\UserPermissionsGroupController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "role-and-permission/group/delete",
+  "name": "permission.group.delete",
+  "action": "App\\Http\\Controllers\\UserPermissionsGroupController@deleteGroup",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:permission.group.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "role-and-permission/group/edit/{id}",
+  "name": "permission.group.edit",
+  "action": "App\\Http\\Controllers\\UserPermissionsGroupController@editGroup",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:permission.group.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "role-and-permission/group/list",
+  "name": "permission.group.list",
+  "action": "App\\Http\\Controllers\\UserPermissionsGroupController@listGroups",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:permission.group.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "role-and-permission/group/store",
+  "name": "permission.store.group",
+  "action": "App\\Http\\Controllers\\UserPermissionsGroupController@storeGroup",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "role-and-permission/group/update",
+  "name": "permission.group.update",
+  "action": "App\\Http\\Controllers\\UserPermissionsGroupController@updateGroup",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "role-and-permission/permission/create",
+  "name": "permission.create",
+  "action": "App\\Http\\Controllers\\UserPermissionsController@createPermission",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:permission.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "role-and-permission/permission/datatable-list",
+  "name": "permission.datatable.list",
+  "action": "App\\Http\\Controllers\\UserPermissionsController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "role-and-permission/permission/delete",
+  "name": "permission.delete",
+  "action": "App\\Http\\Controllers\\UserPermissionsController@deletePermission",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:permission.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "role-and-permission/permission/edit/{id}",
+  "name": "permission.edit",
+  "action": "App\\Http\\Controllers\\UserPermissionsController@editPermission",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:permission.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "role-and-permission/permission/list",
+  "name": "permission.list",
+  "action": "App\\Http\\Controllers\\UserPermissionsController@listPermissions",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:permission.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "role-and-permission/permission/store",
+  "name": "permission.store",
+  "action": "App\\Http\\Controllers\\UserPermissionsController@storePermission",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "role-and-permission/permission/update",
+  "name": "permission.update",
+  "action": "App\\Http\\Controllers\\UserPermissionsController@updatePermission",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "role-and-permission/role/create",
+  "name": "role.create",
+  "action": "App\\Http\\Controllers\\UserRolesController@createRole",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:role.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "role-and-permission/role/datatable-list",
+  "name": "role.datatable.list",
+  "action": "App\\Http\\Controllers\\UserRolesController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "role-and-permission/role/delete",
+  "name": "role.delete",
+  "action": "App\\Http\\Controllers\\UserRolesController@deleteRole",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:role.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "role-and-permission/role/edit/{id}",
+  "name": "role.edit",
+  "action": "App\\Http\\Controllers\\UserRolesController@editRole",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:role.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "role-and-permission/role/list",
+  "name": "roles.list",
+  "action": "App\\Http\\Controllers\\UserRolesController@listRoles",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:role.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "role-and-permission/role/store",
+  "name": "role.store",
+  "action": "App\\Http\\Controllers\\UserRolesController@storeRole",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "role-and-permission/role/update",
+  "name": "role.update",
+  "action": "App\\Http\\Controllers\\UserRolesController@updateRole",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/invoice/convert-quotation-to-sale/{id}",
+  "name": "convert.quotation.to.sale.invoice",
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@convertQuotationToSale",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.quotation.create"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "sale/invoice/convert-to/sale/save",
+  "name": "sale-order.to.sale.save",
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/invoice/convert/{id}",
+  "name": "sale.invoice.convert",
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@convertToSale",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/invoice/create",
+  "name": "sale.invoice.create",
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/invoice/datatable-list",
+  "name": "sale.invoice.datatable.list",
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "sale/invoice/delete",
+  "name": "sale.invoice.delete",
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/invoice/details/{id}",
+  "name": "sale.invoice.details",
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@details",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/invoice/edit/{id}",
+  "name": "sale.invoice.edit",
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/invoice/email/get-content/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@getEmailContent",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/invoice/list",
+  "name": "sale.invoice.list",
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/invoice/pdf/{invoiceFormat}/{id}",
+  "name": "sale.invoice.pdf",
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@generatePdf",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/invoice/print/{invoiceFormat}/{id}",
+  "name": "sale.invoice.print",
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@print",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/invoice/sms/get-content/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@getSMSContent",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.invoice.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/invoice/sold-items/{partyId}/{itemId?}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@getSoldItemsData",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "sale/invoice/store",
+  "name": "sale.invoice.store",
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "sale/invoice/update",
+  "name": "sale.invoice.update",
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "sale/invoice/update-status",
+  "name": "sale.invoice.updateStatus",
+  "action": "App\\Http\\Controllers\\Sale\\SaleController@updateInvoiceStatus",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/order/create",
+  "name": "sale.order.create",
+  "action": "App\\Http\\Controllers\\Sale\\SaleOrderController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.order.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/order/datatable-list",
+  "name": "sale.order.datatable.list",
+  "action": "App\\Http\\Controllers\\Sale\\SaleOrderController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "sale/order/delete",
+  "name": "sale.order.delete",
+  "action": "App\\Http\\Controllers\\Sale\\SaleOrderController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.order.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/order/details/{id}",
+  "name": "sale.order.details",
+  "action": "App\\Http\\Controllers\\Sale\\SaleOrderController@details",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.order.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/order/edit/{id}",
+  "name": "sale.order.edit",
+  "action": "App\\Http\\Controllers\\Sale\\SaleOrderController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.order.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/order/email/get-content/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Sale\\SaleOrderController@getEmailContent",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.order.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/order/list",
+  "name": "sale.order.list",
+  "action": "App\\Http\\Controllers\\Sale\\SaleOrderController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.order.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/order/pdf/{id}",
+  "name": "sale.order.pdf",
+  "action": "App\\Http\\Controllers\\Sale\\SaleOrderController@generatePdf",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.order.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/order/print/{id}",
+  "name": "sale.order.print",
+  "action": "App\\Http\\Controllers\\Sale\\SaleOrderController@print",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.order.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/order/sms/get-content/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Sale\\SaleOrderController@getSMSContent",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.order.create"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "sale/order/store",
+  "name": "sale.order.store",
+  "action": "App\\Http\\Controllers\\Sale\\SaleOrderController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "sale/order/update",
+  "name": "sale.order.update",
+  "action": "App\\Http\\Controllers\\Sale\\SaleOrderController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "sale/return/convert-from/sale-bill/save",
+  "name": "sale.to.sale.return.save",
+  "action": "App\\Http\\Controllers\\Sale\\SaleReturnController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/return/convert/{id}",
+  "name": "sale.return.convert",
+  "action": "App\\Http\\Controllers\\Sale\\SaleReturnController@convertToSaleReturn",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.return.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/return/create",
+  "name": "sale.return.create",
+  "action": "App\\Http\\Controllers\\Sale\\SaleReturnController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.return.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/return/datatable-list",
+  "name": "sale.return.datatable.list",
+  "action": "App\\Http\\Controllers\\Sale\\SaleReturnController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "sale/return/delete",
+  "name": "sale.return.delete",
+  "action": "App\\Http\\Controllers\\Sale\\SaleReturnController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.return.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/return/details/{id}",
+  "name": "sale.return.details",
+  "action": "App\\Http\\Controllers\\Sale\\SaleReturnController@details",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.return.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/return/edit/{id}",
+  "name": "sale.return.edit",
+  "action": "App\\Http\\Controllers\\Sale\\SaleReturnController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.return.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/return/email/get-content/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Sale\\SaleReturnController@getEmailContent",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.return.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/return/list",
+  "name": "sale.return.list",
+  "action": "App\\Http\\Controllers\\Sale\\SaleReturnController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.return.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/return/pdf/{id}",
+  "name": "sale.return.pdf",
+  "action": "App\\Http\\Controllers\\Sale\\SaleReturnController@generatePdf",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.return.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/return/print/{id}",
+  "name": "sale.return.print",
+  "action": "App\\Http\\Controllers\\Sale\\SaleReturnController@print",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.return.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sale/return/sms/get-content/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Sale\\SaleReturnController@getSMSContent",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.return.create"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "sale/return/store",
+  "name": "sale.return.store",
+  "action": "App\\Http\\Controllers\\Sale\\SaleReturnController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "sale/return/update",
+  "name": "sale.return.update",
+  "action": "App\\Http\\Controllers\\Sale\\SaleReturnController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sanctum/csrf-cookie",
+  "name": "sanctum.csrf-cookie",
+  "action": "Laravel\\Sanctum\\Http\\Controllers\\CsrfCookieController@show",
+  "middleware": [
+   "web"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "schedule/datatable-list",
+  "name": "schedule.datatable.list",
+  "action": "App\\Http\\Controllers\\ScheduleController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "schedule/edit/{id}",
+  "name": "schedule.edit",
+  "action": "App\\Http\\Controllers\\ScheduleController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:schedule.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "schedule/get_service_order_records",
+  "name": null,
+  "action": "App\\Http\\Controllers\\ScheduleController@getOrderRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "schedule/list",
+  "name": "schedule.list",
+  "action": "App\\Http\\Controllers\\ScheduleController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:schedule.view"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "schedule/update",
+  "name": "schedule.update",
+  "action": "App\\Http\\Controllers\\ScheduleController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "service/create",
+  "name": "service.create",
+  "action": "App\\Http\\Controllers\\ServiceController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:service.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "service/datatable-list",
+  "name": "service.datatable.list",
+  "action": "App\\Http\\Controllers\\ServiceController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "service/delete",
+  "name": "service.delete",
+  "action": "App\\Http\\Controllers\\ServiceController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:service.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "service/edit/{id}",
+  "name": "service.edit",
+  "action": "App\\Http\\Controllers\\ServiceController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:service.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "service/get_service_records",
+  "name": null,
+  "action": "App\\Http\\Controllers\\ServiceController@getRecords",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "service/getimage/{image_name?}",
+  "name": null,
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "service/list",
+  "name": "service.list",
+  "action": "App\\Http\\Controllers\\ServiceController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:service.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "service/noimage",
+  "name": null,
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "service/store",
+  "name": "service.store",
+  "action": "App\\Http\\Controllers\\ServiceController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "service/update",
+  "name": "service.update",
+  "action": "App\\Http\\Controllers\\ServiceController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "settings/app-settings",
+  "name": "settings.app",
+  "action": "App\\Http\\Controllers\\AppSettingsController@index",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:app.settings.edit"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "settings/app/clear-log",
+  "name": "clear.app.log",
+  "action": "App\\Http\\Controllers\\AppSettingsController@clearAppLog",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:app.settings.edit"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "settings/app/clear_cache",
+  "name": "clear.cache",
+  "action": "App\\Http\\Controllers\\AppSettingsController@clearCache",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "settings/app/store",
+  "name": "general.store",
+  "action": "App\\Http\\Controllers\\AppSettingsController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:app.settings.edit"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "settings/app/store_logo",
+  "name": "logo.store",
+  "action": "App\\Http\\Controllers\\AppSettingsController@storeLogo",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:app.settings.edit"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "settings/database/backup",
+  "name": "database.backup",
+  "action": "App\\Http\\Controllers\\AppSettingsController@databaseBackup",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:app.settings.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "settings/email/notification",
+  "name": null,
+  "action": "App\\Http\\Controllers\\EmailController@notificationTest",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:app.settings.edit"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "settings/sms/twilio/store",
+  "name": "twilio.store",
+  "action": "App\\Http\\Controllers\\AppSettingsController@storeTwilio",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:app.settings.edit"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "settings/sms/vonage/store",
+  "name": "vonage.store",
+  "action": "App\\Http\\Controllers\\AppSettingsController@storeVonage",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:app.settings.edit"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "settings/smtp/store",
+  "name": "smtp.store",
+  "action": "App\\Http\\Controllers\\SmtpSettingsController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:app.settings.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sms/create",
+  "name": "sms.create",
+  "action": "App\\Http\\Controllers\\SmsController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sms.create"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "sms/delete",
+  "name": "sms.template.delete",
+  "action": "App\\Http\\Controllers\\SmsTemplateController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sms.template.delete"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "sms/send",
+  "name": "sms.send",
+  "action": "App\\Http\\Controllers\\SmsController@send",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sms/template/create",
+  "name": "sms.template.create",
+  "action": "App\\Http\\Controllers\\SmsTemplateController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sms.template.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sms/template/datatable-list",
+  "name": "sms.template.datatable.list",
+  "action": "App\\Http\\Controllers\\SmsTemplateController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sms/template/edit/{id}",
+  "name": "sms.template.edit",
+  "action": "App\\Http\\Controllers\\SmsTemplateController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sms.template.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "sms/template/list",
+  "name": "sms.template.list",
+  "action": "App\\Http\\Controllers\\SmsTemplateController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sms.template.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "sms/template/store",
+  "name": "sms.template.store",
+  "action": "App\\Http\\Controllers\\SmsTemplateController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "sms/template/update",
+  "name": "sms.template.update",
+  "action": "App\\Http\\Controllers\\SmsTemplateController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "status-history/purchase-order/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Purchase\\PurchaseOrderController@getStatusHistory",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:purchase.order.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "status-history/quotation/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Sale\\QuotationController@getStatusHistory",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.quotation.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "status-history/sale-order/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Sale\\SaleOrderController@getStatusHistory",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:sale.order.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "stock-transfer/create",
+  "name": "stock_transfer.create",
+  "action": "App\\Http\\Controllers\\StockTransferController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:stock_transfer.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "stock-transfer/datatable-list",
+  "name": "stock_transfer.datatable.list",
+  "action": "App\\Http\\Controllers\\StockTransferController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "stock-transfer/delete",
+  "name": "stock_transfer.delete",
+  "action": "App\\Http\\Controllers\\StockTransferController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:stock_transfer.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "stock-transfer/details/{id}",
+  "name": "stock_transfer.details",
+  "action": "App\\Http\\Controllers\\StockTransferController@details",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:stock_transfer.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "stock-transfer/edit/{id}",
+  "name": "stock_transfer.edit",
+  "action": "App\\Http\\Controllers\\StockTransferController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:stock_transfer.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "stock-transfer/list",
+  "name": "stock_transfer.list",
+  "action": "App\\Http\\Controllers\\StockTransferController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:stock_transfer.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "stock-transfer/pdf/{id}",
+  "name": "stock_transfer.pdf",
+  "action": "App\\Http\\Controllers\\StockTransferController@generatePdf",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:stock_transfer.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "stock-transfer/print/{id}",
+  "name": "stock_transfer.print",
+  "action": "App\\Http\\Controllers\\StockTransferController@print",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:stock_transfer.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "stock-transfer/store",
+  "name": "stock_transfer.store",
+  "action": "App\\Http\\Controllers\\StockTransferController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "stock-transfer/update",
+  "name": "stock_transfer.update",
+  "action": "App\\Http\\Controllers\\StockTransferController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "tax/create",
+  "name": "tax.create",
+  "action": "App\\Http\\Controllers\\TaxController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:tax.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "tax/datatable-list",
+  "name": "tax.datatable.list",
+  "action": "App\\Http\\Controllers\\TaxController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "tax/delete",
+  "name": "tax.delete",
+  "action": "App\\Http\\Controllers\\TaxController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:tax.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "tax/edit/{id}",
+  "name": "tax.edit",
+  "action": "App\\Http\\Controllers\\TaxController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:tax.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "tax/list",
+  "name": "tax.list",
+  "action": "App\\Http\\Controllers\\TaxController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:tax.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "tax/store",
+  "name": "tax.store",
+  "action": "App\\Http\\Controllers\\TaxController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "tax/update",
+  "name": "tax.update",
+  "action": "App\\Http\\Controllers\\TaxController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "tenancy/assets/{path?}",
+  "name": "stancl.tenancy.asset",
+  "action": "Stancl\\Tenancy\\Controllers\\TenantAssetsController@asset",
+  "middleware": [
+   "Stancl\\Tenancy\\Middleware\\InitializeTenancyByDomain"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "theme/switch/{theme_name}",
+  "name": "theme.switch",
+  "action": "App\\Http\\Controllers\\LanguageController@switchTheme",
+  "middleware": [
+   "web"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/apply-close-cash-print",
+  "name": "transaction.apply-close-cash-print",
+  "action": "App\\Http\\Controllers\\Transaction\\CloseCashController@showApplyCloseCashPrint",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/bank/datatable-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Transaction\\BankController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/bank/list",
+  "name": "transaction.bank.list",
+  "action": "App\\Http\\Controllers\\Transaction\\BankController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:transaction.bank.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/cash/adjustment/get/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Transaction\\CashController@getCashAdjustmentDetails",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/cash/close",
+  "name": "transaction.close-cash",
+  "action": "App\\Http\\Controllers\\Transaction\\CloseCashController@showCloseCashForm",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/cash/datatable-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Transaction\\CashController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/cash/list",
+  "name": "transaction.cash.list",
+  "action": "App\\Http\\Controllers\\Transaction\\CashController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:transaction.cash.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "transaction/cash/store",
+  "name": "cash.transaction.store",
+  "action": "App\\Http\\Controllers\\Transaction\\CashController@storeCashTransaction",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/cheque/datatable-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Transaction\\ChequeController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/cheque/details/get/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Transaction\\ChequeController@getChequeTransactionDetails",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/cheque/list",
+  "name": "transaction.cheque.list",
+  "action": "App\\Http\\Controllers\\Transaction\\ChequeController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:transaction.cheque.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/cheque/re-open/{id}",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Transaction\\ChequeController@updateChequeReopen",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "transaction/cheque/store",
+  "name": "cheque.deposit.store",
+  "action": "App\\Http\\Controllers\\Transaction\\ChequeController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/close-cash/datatable-list",
+  "name": "transaction.closeCash.datatableList",
+  "action": "App\\Http\\Controllers\\Transaction\\CloseCashController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "DELETE",
+  "uri": "transaction/close-cash/delete/{id}",
+  "name": "close-cash.delete",
+  "action": "App\\Http\\Controllers\\Transaction\\CloseCashController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/close-cash/edit/{id}",
+  "name": "close-cash.edit",
+  "action": "App\\Http\\Controllers\\Transaction\\CloseCashController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "transaction/close-cash/insert",
+  "name": "transaction.close-cash.insert",
+  "action": "App\\Http\\Controllers\\Transaction\\CloseCashController@insertCloseCashData",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "transaction/close-cash/update/{id}",
+  "name": "close-cash.update",
+  "action": "App\\Http\\Controllers\\Transaction\\CloseCashController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/close/cash/list",
+  "name": "close.cash.list",
+  "action": "App\\Http\\Controllers\\Transaction\\CloseCashController@listCloseCash",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "transaction/delete",
+  "name": "cash.transaction.delete",
+  "action": "App\\Http\\Controllers\\Transaction\\CashController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:transaction.bank.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/get/cash-in-hand",
+  "name": null,
+  "action": "App\\Http\\Controllers\\Transaction\\CashController@returnCashInHandValue",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/print/list-close-cash/details/{id}",
+  "name": "close-cash.details",
+  "action": "App\\Http\\Controllers\\Transaction\\CloseCashController@showCloseCashDetails",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/print/list-close-cash/{id}/{type?}",
+  "name": "close-cash.print",
+  "action": "App\\Http\\Controllers\\Transaction\\CloseCashController@printCloseCash",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "transaction/transaction/close-cash-print",
+  "name": "transaction.close-cash-print",
+  "action": "App\\Http\\Controllers\\Transaction\\CloseCashController@printReceipt",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "unit/create",
+  "name": "unit.create",
+  "action": "App\\Http\\Controllers\\UnitController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:unit.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "unit/datatable-list",
+  "name": "unit.datatable.list",
+  "action": "App\\Http\\Controllers\\UnitController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "unit/delete",
+  "name": "unit.delete",
+  "action": "App\\Http\\Controllers\\UnitController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:unit.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "unit/edit/{id}",
+  "name": "unit.edit",
+  "action": "App\\Http\\Controllers\\UnitController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:unit.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "unit/list",
+  "name": "unit.list",
+  "action": "App\\Http\\Controllers\\UnitController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:unit.view"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "unit/store",
+  "name": "unit.store",
+  "action": "App\\Http\\Controllers\\UnitController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "unit/update",
+  "name": "unit.update",
+  "action": "App\\Http\\Controllers\\UnitController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "update",
+  "name": "LaravelUpdater::welcome",
+  "action": "RachidLaasri\\LaravelInstaller\\Controllers\\UpdateController@welcome",
+  "middleware": [
+   "web",
+   "update"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "update/database",
+  "name": "LaravelUpdater::database",
+  "action": "RachidLaasri\\LaravelInstaller\\Controllers\\UpdateController@database",
+  "middleware": [
+   "web",
+   "update"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "update/final",
+  "name": "LaravelUpdater::final",
+  "action": "RachidLaasri\\LaravelInstaller\\Controllers\\UpdateController@finish",
+  "middleware": [
+   "web"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "update/overview",
+  "name": "LaravelUpdater::overview",
+  "action": "RachidLaasri\\LaravelInstaller\\Controllers\\UpdateController@overview",
+  "middleware": [
+   "web",
+   "update"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "users/create",
+  "name": "user.create",
+  "action": "App\\Http\\Controllers\\UserController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:user.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "users/datatable-list",
+  "name": "user.datatable.list",
+  "action": "App\\Http\\Controllers\\UserController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "users/delete",
+  "name": "user.delete",
+  "action": "App\\Http\\Controllers\\UserController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:user.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "users/edit/{id}",
+  "name": "user.edit",
+  "action": "App\\Http\\Controllers\\UserController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:user.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "users/getimage/{image_name?}",
+  "name": null,
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "users/list",
+  "name": "users.list",
+  "action": "App\\Http\\Controllers\\UserController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:user.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "users/noimage",
+  "name": null,
+  "action": "Closure",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "users/store",
+  "name": "user.store",
+  "action": "App\\Http\\Controllers\\UserController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "users/update",
+  "name": "user.update",
+  "action": "App\\Http\\Controllers\\UserController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "verify-email",
+  "name": "verification.notice",
+  "action": "App\\Http\\Controllers\\Auth\\EmailVerificationPromptController",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "verify-email/{id}/{hash}",
+  "name": "verification.verify",
+  "action": "App\\Http\\Controllers\\Auth\\VerifyEmailController",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "App\\Http\\Middleware\\ValidateSignature",
+   "Illuminate\\Routing\\Middleware\\ThrottleRequests:6,1"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "warehouse/create",
+  "name": "warehouse.create",
+  "action": "App\\Http\\Controllers\\WarehouseController@create",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:warehouse.create"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "warehouse/datatable-list",
+  "name": "warehouse.datatable.list",
+  "action": "App\\Http\\Controllers\\WarehouseController@datatableList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "warehouse/delete",
+  "name": "warehouse.delete",
+  "action": "App\\Http\\Controllers\\WarehouseController@delete",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:warehouse.delete"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "warehouse/edit/{id}",
+  "name": "warehouse.edit",
+  "action": "App\\Http\\Controllers\\WarehouseController@edit",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:warehouse.edit"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "warehouse/list",
+  "name": "warehouse.list",
+  "action": "App\\Http\\Controllers\\WarehouseController@list",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate",
+   "Illuminate\\Auth\\Middleware\\Authorize:warehouse.view"
+  ]
+ },
+ {
+  "method": "GET|HEAD",
+  "uri": "warehouse/select2/ajax/get-list",
+  "name": null,
+  "action": "App\\Http\\Controllers\\WarehouseController@getAjaxWarehouseSearchBarList",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "POST",
+  "uri": "warehouse/store",
+  "name": "warehouse.store",
+  "action": "App\\Http\\Controllers\\WarehouseController@store",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ },
+ {
+  "method": "PUT",
+  "uri": "warehouse/update",
+  "name": "warehouse.update",
+  "action": "App\\Http\\Controllers\\WarehouseController@update",
+  "middleware": [
+   "web",
+   "App\\Http\\Middleware\\Authenticate"
+  ]
+ }
+]

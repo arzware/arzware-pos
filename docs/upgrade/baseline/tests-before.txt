@@ -1,0 +1,22 @@
+Tests:    20 failed, 22 passed (74 assertions)
+Duration: 11.23s
+⨯ users can authenticate using the login screen                        0.26s  
+⨯ users can not authenticate with invalid password                     0.02s  
+⨯ email verification screen can be rendered                            0.02s  
+⨯ email can be verified                                                0.02s  
+⨯ email is not verified with invalid hash                              0.02s  
+⨯ confirm password screen can be rendered                              0.02s  
+⨯ password can be confirmed                                            0.01s  
+⨯ password is not confirmed with invalid password                      0.02s  
+⨯ reset password link can be requested                                 0.02s  
+⨯ reset password screen can be rendered                                0.01s  
+⨯ password can be reset with valid token                               0.02s  
+⨯ password can be updated                                              0.02s  
+⨯ correct password must be provided to update password                 0.02s  
+⨯ new users can register                                               0.03s  
+⨯ it returns a successful response                                     0.02s  
+⨯ profile page is displayed                                            0.02s  
+⨯ profile information can be updated                                   0.01s  
+⨯ email verification status is unchanged when the email address is un… 0.02s  
+⨯ user can delete their account                                        0.02s  
+⨯ correct password must be provided to delete account                  0.02s  

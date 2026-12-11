@@ -1,0 +1,2 @@
+blade views: 325
+compiled views linted: 314, failures: 0
