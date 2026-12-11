@@ -34,7 +34,7 @@
         "spatie/laravel-permission": "^5.10",
         "stancl/tenancy": "^3.7",
         "symfony/process": "^6.4",
-        "twilio/sdk": "^7.12",
+        "twilio/sdk": "^8.15",
         "vonage/client": "^4.0",
         "yajra/laravel-datatables": "10.0",
         "yajra/laravel-datatables-oracle": "10.3.1"
