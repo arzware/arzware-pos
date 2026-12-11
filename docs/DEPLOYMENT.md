@@ -59,6 +59,7 @@ INSTALLATION_STATUS=true        # the current file says "ture": it works by acci
 APP_VERSION=                    # set it so the footer and the sign-in version check are meaningful
 DEMO_MODE=false
 ARZWARE_ALLOW_COLOR_OVERRIDES=false
+INSTALLER_UPDATER_ENABLED=false  # never run updates from the browser: anyone could trigger them
 ```
 
 ### The IMAA PlayLand reservations app

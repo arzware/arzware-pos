@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11 — Security: permission checks on user and role management
+
+- **Critical (F-27):** the save endpoints for users, roles, permissions and permission groups had no server-side permission check, so any signed-in user could give themselves the Admin role (`PUT /users/update`) or grant their own role any permission (`PUT /role-and-permission/role/update`). Both were reproduced (HTTP 200). The 8 endpoints now require the permission of their page: `user.create`, `user.edit`, `role.create`, `role.edit`, `permission.create`, `permission.edit`, `permission.group.create`, `permission.group.edit`. The `permission.*` permissions are not seeded, so permission management stays with the Admin role, as its pages already did.
+- **High (F-28):** the installer's web updater is off by default (`INSTALLER_UPDATER_ENABLED=false`). When on, anyone could run `migrate` and the full seeder through `GET /update/database` while migrations were pending.
+- Recorded, not yet fixed: 120 other write endpoints without a permission check (F-29); payments deletable through GET links (F-30); two dead auth routes answering 500 (F-31). See `docs/AUDIT.md`.
+- Tests: `tests/Arzware/AccessControlTest.php` (every endpoint refuses users without the permission, accepts users with it, Admin still works, the escalation requests fail, the updater is off). The shared test helpers `arzUser()` / `arzAdmin()` moved to `tests/Pest.php`.
+
 ## 2026-12-11 — Languages: English and Arabic only
 
 - Hindi removed: `lang/hi/` and `lang/vendor/backup/hi/` deleted; `LanguageSeeder` and `database/arzware-pos-install.sql` now ship English (id 1) and Arabic (id 3), matching `App\Enums\Language`.

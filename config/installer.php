@@ -149,6 +149,9 @@ return [
     | Boolean value
     |
     */
-    'updaterEnabled' => 'true',
+    // Off by default: when enabled, anyone (no sign-in) who opens /update/database
+    // while migrations are pending runs `migrate` and the full database seeder.
+    // Deploy with `php artisan migrate --force` instead (docs/DEPLOYMENT.md).
+    'updaterEnabled' => env('INSTALLER_UPDATER_ENABLED', false),
 
 ];

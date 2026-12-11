@@ -620,12 +620,12 @@ Route::middleware('auth')->group(function () {
                 Route::get('/edit/{id}', [UserController::class, 'edit'])
                         ->middleware('can:user.edit')
                         ->name('user.edit'); //Edit
-                Route::put('/update', [UserController::class, 'update'])->name('user.update'); //Update
+                Route::put('/update', [UserController::class, 'update'])->name('user.update')->middleware('can:user.edit'); //Update
                 Route::get('/list', [UserController::class, 'list'])
                         ->middleware('can:user.view')
                         ->name('users.list'); //List
                 Route::get('/datatable-list', [UserController::class, 'datatableList'])->name('user.datatable.list'); //Datatable List
-                Route::post('/store', [UserController::class, 'store'])->name('user.store'); //Save operation
+                Route::post('/store', [UserController::class, 'store'])->name('user.store')->middleware('can:user.create'); //Save operation
                 Route::post('/delete/', [UserController::class, 'delete'])->middleware('can:user.delete')->name('user.delete'); //delete operation
                 Route::get('/getimage/{image_name?}', function ($image_name = null) {
                         $imagePath = 'public/images/avatar/' . $image_name;
@@ -663,12 +663,12 @@ Route::middleware('auth')->group(function () {
                 Route::get('/role/edit/{id}', [UserRolesController::class, 'editRole'])
                         ->middleware('can:role.edit')
                         ->name('role.edit'); //Edit
-                Route::put('/role/update', [UserRolesController::class, 'updateRole'])->name('role.update'); //Update
+                Route::put('/role/update', [UserRolesController::class, 'updateRole'])->name('role.update')->middleware('can:role.edit'); //Update
                 Route::get('/role/list', [UserRolesController::class, 'listRoles'])
                         ->middleware('can:role.view')
                         ->name('roles.list'); //List
                 Route::get('/role/datatable-list', [UserRolesController::class, 'datatableList'])->name('role.datatable.list'); //Datatable List
-                Route::post('/role/store', [UserRolesController::class, 'storeRole'])->name('role.store'); //Save operation
+                Route::post('/role/store', [UserRolesController::class, 'storeRole'])->name('role.store')->middleware('can:role.create'); //Save operation
                 Route::post('/role/delete/', [UserRolesController::class, 'deleteRole'])
                         ->middleware('can:role.delete')
                         ->name('role.delete'); //delete operation
@@ -682,12 +682,12 @@ Route::middleware('auth')->group(function () {
                 Route::get('/permission/edit/{id}', [UserPermissionsController::class, 'editPermission'])
                         ->middleware('can:permission.edit')
                         ->name('permission.edit'); //Edit
-                Route::put('/permission/update', [UserPermissionsController::class, 'updatePermission'])->name('permission.update'); //Update
+                Route::put('/permission/update', [UserPermissionsController::class, 'updatePermission'])->name('permission.update')->middleware('can:permission.edit'); //Update
                 Route::get('/permission/list', [UserPermissionsController::class, 'listPermissions'])
                         ->middleware('can:permission.view')
                         ->name('permission.list'); //List
                 Route::get('/permission/datatable-list', [UserPermissionsController::class, 'datatableList'])->name('permission.datatable.list'); //Datatable List
-                Route::post('/permission/store', [UserPermissionsController::class, 'storePermission'])->name('permission.store'); //Save operation
+                Route::post('/permission/store', [UserPermissionsController::class, 'storePermission'])->name('permission.store')->middleware('can:permission.create'); //Save operation
                 Route::post('/permission/delete/', [UserPermissionsController::class, 'deletePermission'])
                         ->middleware('can:permission.delete')
                         ->name('permission.delete'); //delete operation
@@ -701,12 +701,12 @@ Route::middleware('auth')->group(function () {
                 Route::get('/group/edit/{id}', [UserPermissionsGroupController::class, 'editGroup'])
                         ->middleware('can:permission.group.edit')
                         ->name('permission.group.edit'); //Edit
-                Route::put('/group/update', [UserPermissionsGroupController::class, 'updateGroup'])->name('permission.group.update'); //Update
+                Route::put('/group/update', [UserPermissionsGroupController::class, 'updateGroup'])->name('permission.group.update')->middleware('can:permission.group.edit'); //Update
                 Route::get('/group/list', [UserPermissionsGroupController::class, 'listGroups'])
                         ->middleware('can:permission.group.view')
                         ->name('permission.group.list'); //List
                 Route::get('/group/datatable-list', [UserPermissionsGroupController::class, 'datatableList'])->name('permission.group.datatable.list'); //Datatable List
-                Route::post('/group/store', [UserPermissionsGroupController::class, 'storeGroup'])->name('permission.store.group'); //Store
+                Route::post('/group/store', [UserPermissionsGroupController::class, 'storeGroup'])->name('permission.store.group')->middleware('can:permission.group.create'); //Store
                 Route::post('/group/delete', [UserPermissionsGroupController::class, 'deleteGroup'])
                         ->middleware('can:permission.group.delete')
                         ->name('permission.group.delete'); //Delete
