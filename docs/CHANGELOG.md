@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-11 — Languages: English and Arabic only
+
+- Hindi removed: `lang/hi/` and `lang/vendor/backup/hi/` deleted; `LanguageSeeder` and `database/arzware-pos-install.sql` now ship English (id 1) and Arabic (id 3), matching `App\Enums\Language`.
+- Migration `2026_12_11_000001_remove_hindi_language` removes Hindi from **existing** installations. Anything set to Hindi (`app_settings.language_id`, the only foreign key to `languages`) is moved to English first. Rollback re-adds the Hindi row; it does not restore the deleted translation files.
+- `LocaleMiddleware` uses a saved language only while `lang/<code>` exists. A saved choice of a removed language (or a damaged cookie) falls back to the default, replaces the cookie, and no longer shows the old flag or direction on the first page after the upgrade.
+- The default-language cookie read `config('app.locales')`, a key that does not exist, so first-time visitors got a null locale code in their cookie; it now uses `config('app.locale')`.
+- Tests: English and Arabic only; the migration on an existing database; the stale-cookie fallback (checked to fail against the previous middleware); a saved Arabic choice is kept.
+
 ## 2026-12-11 — Arzware POS 1.0 (rebrand, design system, hardening)
 
 First commit of the Arzware POS repository, built from the IMAA production folder. Finding IDs (F-xx) refer to [`AUDIT.md`](AUDIT.md).

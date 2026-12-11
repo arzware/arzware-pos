@@ -21,15 +21,22 @@ class LocaleMiddleware
         /**
          * Language Settings
         */
-        if($cookie = $request->cookie('language_data')) {
-          // Get json data
-          $data = json_decode($cookie, true);
+        $cookie = $request->cookie('language_data');
+        $data = $cookie ? json_decode($cookie, true) : null;
+        $code = is_array($data) ? ($data['language_code'] ?? null) : null;
 
-          App::setLocale($data['language_code']); 
+        // Use the saved language only while it is still installed (lang/<code>);
+        // a removed language (Hindi) or a damaged cookie falls back to the default.
+        if (is_string($code) && preg_match('/^[A-Za-z_-]{2,10}$/', $code) && is_dir(lang_path($code))) {
+          App::setLocale($code);
         }else{
             //Load Default
             $language = new LanguageController();
-            $language->setDefaultLanguage();
+            $defaultLanguage = $language->setDefaultLanguage();
+
+            // Views read the request cookie (direction, flag); give them the
+            // default for this request too, not the stale value.
+            $request->cookies->set('language_data', json_encode($defaultLanguage));
         }
 
         /**

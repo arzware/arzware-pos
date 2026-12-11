@@ -842,7 +842,6 @@ CREATE TABLE `languages` (
 
 INSERT INTO `languages` (`id`, `code`, `name`, `direction`, `emoji`, `status`, `created_at`, `updated_at`) VALUES
 (1, 'en', 'English', 'ltr', 'flag-icon-us', 1, '2025-04-26 06:20:25', '2025-04-26 06:20:25'),
-(2, 'hi', 'Hindi', 'ltr', 'flag-icon-in', 1, '2025-04-26 06:20:25', '2025-04-26 06:20:25'),
 (3, 'ar', 'Arabic', 'rtl', 'flag-icon-ae', 1, '2025-04-26 06:20:25', '2025-04-26 06:20:25');
 
 -- --------------------------------------------------------

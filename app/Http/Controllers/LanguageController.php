@@ -223,11 +223,13 @@ class LanguageController extends Controller
 
     public function setDefaultLanguage(){
         $languageData = [
-                          'language_code' => config('app.locales'),
+                          'language_code' => config('app.locale', 'en'),
                           'language_flag' => 'flag-icon-us',//It's a Emoji Code, which shows Flag on browser
                           'direction' => 'ltr',
                           'emoji' => 'flag-icon-us',
                         ];
         $this->setLanguageCookie($languageData);
+
+        return $languageData;
     }
 }

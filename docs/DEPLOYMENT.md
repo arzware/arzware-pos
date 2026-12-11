@@ -84,6 +84,7 @@ See the README. In short: `composer install --no-dev`, `.env` from `.env.example
 | POS: ring up a test item, Save & Print | Invoice created, receipt prints, stock moves — then delete or return the test sale |
 | Sidebar → System → Backup Database (administrator) | A `.sql` file downloads; `storage/logs/laravel.log` has a "Database backup downloaded" line |
 | Switch to Arabic | Layout mirrors, Arabic labels |
+| Language menu | English and Arabic only (Hindi removed by migration) |
 | Sign in as a cashier-level user | Finance / Intelligence sections hidden; Settings pages return 403 |
 | `php artisan about` | Laravel 10.48.x, production, debug off |
 

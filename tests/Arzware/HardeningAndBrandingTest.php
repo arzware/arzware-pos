@@ -161,3 +161,44 @@ it('requires a signed-in user to save the POS sorting preference', function () {
     $this->post('/pos/save-sorting-preference', ['sorting_preference' => 'a_to_z'])
         ->assertRedirect('/login');
 });
+
+it('ships English and Arabic only', function () {
+    expect(DB::table('languages')->orderBy('id')->pluck('code', 'id')->all())->toBe([1 => 'en', 3 => 'ar'])
+        ->and(is_dir(lang_path('hi')))->toBeFalse();
+
+    $html = $this->get('/login')->assertOk()->getContent();
+    expect($html)->toContain('Arabic')->not->toContain('Hindi');
+});
+
+it('removes Hindi from an existing installation and repoints its settings to English', function () {
+    $hindiId = DB::table('languages')->insertGetId([
+        'code' => 'hi', 'name' => 'Hindi', 'direction' => 'ltr', 'emoji' => 'flag-icon-in',
+        'status' => 1, 'created_at' => now(), 'updated_at' => now(),
+    ]);
+    DB::table('app_settings')->update(['language_id' => $hindiId]);
+
+    (require database_path('migrations/2026_12_11_000001_remove_hindi_language.php'))->up();
+
+    expect(DB::table('languages')->where('code', 'hi')->exists())->toBeFalse()
+        ->and(DB::table('app_settings')->value('language_id'))->toBe(1);
+});
+
+it('falls back to English when a saved language is no longer installed', function () {
+    // Same shape and encryption as the cookie LanguageController sets.
+    $this->actingAs(User::where('username', 'admin')->firstOrFail())
+        ->withCookie('language_data', json_encode(['language_code' => 'hi', 'language_flag' => 'flag-icon-in', 'direction' => 'ltr', 'emoji' => 'flag-icon-in']))
+        ->get('/dashboard')
+        ->assertOk()
+        ->assertSee('lang="en"', false)
+        ->assertDontSee('flag-icon-in', false)
+        ->assertCookie('language_data');
+});
+
+it('keeps a saved Arabic choice', function () {
+    $this->actingAs(User::where('username', 'admin')->firstOrFail())
+        ->withCookie('language_data', json_encode(['language_code' => 'ar', 'language_flag' => 'flag-icon-ae', 'direction' => 'rtl', 'emoji' => 'flag-icon-ae']))
+        ->get('/dashboard')
+        ->assertOk()
+        ->assertSee('lang="ar"', false)
+        ->assertSee('dir="rtl"', false);
+});

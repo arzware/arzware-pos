@@ -19,8 +19,11 @@ class LanguageSeeder extends Seeder
         //commented this syntax because getting error
         //DB::statement('ALTER TABLE languages AUTO_INCREMENT = 1');
 
+        // Explicit ids: App\Enums\Language pins English = 1 and Arabic = 3
+        // (2 was Hindi, removed in Arzware POS).
         DB::table('languages')->insert([
             [
+                'id' => 1,
                 'code' => 'en',
                 'name' => 'English',
                 'direction' => 'ltr',
@@ -30,15 +33,7 @@ class LanguageSeeder extends Seeder
                 'emoji' => 'flag-icon-us',
             ],
             [
-                'code' => 'hi',
-                'name' => 'Hindi',
-                'direction' => 'ltr',
-                'status' => 1,
-                'created_at' => $now,
-                'updated_at' => $now,
-                'emoji' => 'flag-icon-in',
-            ],
-            [
+                'id' => 3,
                 'code' => 'ar',
                 'name' => 'Arabic',
                 'direction' => 'rtl',
@@ -47,9 +42,6 @@ class LanguageSeeder extends Seeder
                 'updated_at' => $now,
                 'emoji' => 'flag-icon-ae',
             ],
-
-            // Add more records as needed
-
         ]);
     }
 }

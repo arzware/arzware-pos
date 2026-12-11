@@ -32,7 +32,7 @@ The application is a working, feature-rich single-business POS and back office. 
 | Controllers / models | 80 / 65 |
 | Migrations | 137 |
 | Blade views | 325 (314 compile to PHP) |
-| Languages | English, Hindi, Arabic (RTL) |
+| Languages | English, Hindi, Arabic (RTL). Hindi removed 2026-12-11; Arzware POS ships English and Arabic |
 
 **Modules** (as now grouped in the navigation): Workspace (dashboard, POS) · Commercial (sales: invoices, quotations, orders, returns, payments in; contacts: customers, suppliers, carriers; CRM orders and scheduling behind a company flag) · Supply chain (items, categories, brands; purchase bills, orders, returns; warehouses, stock transfer) · Finance (cash, cheque, bank; chart of accounts; expenses) · Intelligence (profit & loss, balance sheet, trial balance, item / sale / purchase / expense / stock / cash-flow / due-payment / GST reports) · Administration (users, roles, permissions; settings; SMS and e-mail templates; import, barcodes).
 
