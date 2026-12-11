@@ -1,85 +1,48 @@
 <?php
 
-use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
-test('profile page is displayed', function () {
-    $user = User::factory()->create();
+// The product's own profile screen (ProfileController), guarded by the
+// profile.edit permission. It has no account deletion.
 
-    $response = $this
-        ->actingAs($user)
-        ->get('/profile');
+beforeEach(fn () => $this->seed());
 
-    $response->assertOk();
+test('profile page is displayed to users allowed to edit their profile', function () {
+    $this->actingAs(arzUser(['profile.edit']))->get('/profile')->assertOk();
+});
+
+test('profile page is refused without the profile permission', function () {
+    $this->actingAs(arzUser())->get('/profile')->assertForbidden();
 });
 
 test('profile information can be updated', function () {
-    $user = User::factory()->create();
+    $user = arzUser(['profile.edit']);
 
-    $response = $this
-        ->actingAs($user)
-        ->patch('/profile', [
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-
-    $response
-        ->assertSessionHasNoErrors()
-        ->assertRedirect('/profile');
+    $this->actingAs($user)->putJson('/profile/update', [
+        'first_name' => 'Rana', 'last_name' => 'Haddad', 'username' => 'rana.h', 'email' => 'rana@example.test',
+    ])->assertOk();
 
     $user->refresh();
-
-    $this->assertSame('Test User', $user->name);
-    $this->assertSame('test@example.com', $user->email);
-    $this->assertNull($user->email_verified_at);
+    expect([$user->first_name, $user->last_name, $user->username, $user->email])
+        ->toBe(['Rana', 'Haddad', 'rana.h', 'rana@example.test']);
 });
 
-test('email verification status is unchanged when the email address is unchanged', function () {
-    $user = User::factory()->create();
+test('password can be changed with the old password', function () {
+    $user = arzUser(['profile.edit']);
 
-    $response = $this
-        ->actingAs($user)
-        ->patch('/profile', [
-            'name' => 'Test User',
-            'email' => $user->email,
-        ]);
+    $this->actingAs($user)->putJson('/profile/password', [
+        'old_password' => 'a-long-test-password', 'password' => 'new-password-123', 'password_confirmation' => 'new-password-123',
+    ])->assertOk();
 
-    $response
-        ->assertSessionHasNoErrors()
-        ->assertRedirect('/profile');
-
-    $this->assertNotNull($user->refresh()->email_verified_at);
+    expect(Hash::check('new-password-123', $user->refresh()->password))->toBeTrue();
 });
 
-test('user can delete their account', function () {
-    $user = User::factory()->create();
+test('a wrong old password is refused', function () {
+    $user = arzUser(['profile.edit']);
 
-    $response = $this
-        ->actingAs($user)
-        ->delete('/profile', [
-            'password' => 'password',
-        ]);
+    $this->actingAs($user)->putJson('/profile/password', [
+        'old_password' => 'wrong', 'password' => 'new-password-123', 'password_confirmation' => 'new-password-123',
+    ])->assertStatus(422)->assertJsonValidationErrors('old_password');
 
-    $response
-        ->assertSessionHasNoErrors()
-        ->assertRedirect('/');
-
-    $this->assertGuest();
-    $this->assertNull($user->fresh());
-});
-
-test('correct password must be provided to delete account', function () {
-    $user = User::factory()->create();
-
-    $response = $this
-        ->actingAs($user)
-        ->from('/profile')
-        ->delete('/profile', [
-            'password' => 'wrong-password',
-        ]);
-
-    $response
-        ->assertSessionHasErrorsIn('userDeletion', 'password')
-        ->assertRedirect('/profile');
-
-    $this->assertNotNull($user->fresh());
+    expect(Hash::check('a-long-test-password', $user->refresh()->password))->toBeTrue();
 });
