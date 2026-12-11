@@ -1,0 +1,225 @@
+/*!
+ * Arzware POS — design tokens
+ * Source of truth for colour, type, space, shape, elevation, motion and layering.
+ * Brand values come from the arzware.net design system (public/assets/styles.css
+ * in github.com/arzware/arzware). Operational adaptations are marked "app:".
+ * Every text/background pair used below was checked against WCAG 2.2 AA
+ * (see docs/DESIGN-SYSTEM.md for the contrast table).
+ *
+ * Rule of the brand: paper grounds, lagoon ink, saffron as the only "act" colour.
+ * Never put white text on saffron (1.8:1). Never use coral as text (2.7:1).
+ */
+:root {
+  /* ---- Brand palette (arzware.net) ---------------------------------- */
+  --arz-ink: #0f2427;
+  --arz-ink-2: #3b5255;
+  --arz-ink-3: #5a6e70;
+  --arz-lagoon-700: #1c3a3e;
+  --arz-saffron: #ffb23f;
+  --arz-saffron-hover: #f3a52c;
+  --arz-saffron-deep: #8f5a00;
+  --arz-coral: #ff6f5b;
+  --arz-violet: #6d5dfc;
+  --arz-violet-deep: #5b3fd6;
+  --arz-paper: #ffffff;
+  --arz-paper-warm: #f4f6f5;
+  --arz-mist: #eaf1f0;
+  --arz-line: #e1e6e5;
+  --arz-sun-soft: #fff1d9;
+  --arz-violet-soft: #ecebff;
+  --arz-mint: #cdf3ea;
+
+  /* Logo palette, sampled from the master logo. For brand artwork only,
+     never for interface state. */
+  --arz-logo-navy: #012844;
+  --arz-logo-coral: #f0696a;
+  --arz-logo-orange: #fe9336;
+  --arz-logo-purple: #8367ae;
+
+  /* ---- Semantic colour (light) ------------------------------------ */
+  --arz-bg: var(--arz-paper-warm);          /* app canvas */
+  --arz-surface: var(--arz-paper);          /* cards, panels, sidebar */
+  --arz-surface-2: #f8faf9;                 /* app: zebra rows, wells */
+  --arz-surface-sunken: #eef2f1;            /* app: inputs read-only, table heads */
+  --arz-surface-hover: #e9eeed;             /* app: row / item hover */
+  --arz-border: var(--arz-line);            /* separators */
+  --arz-border-strong: #c9d2d1;             /* app: card edges on warm ground */
+  --arz-border-input: #7a8c8b;              /* app: 3.5:1 on white (WCAG 1.4.11) */
+  --arz-text: var(--arz-ink);
+  --arz-text-2: var(--arz-ink-2);
+  --arz-text-muted: var(--arz-ink-3);
+  --arz-text-inverse: #ffffff;
+  --arz-link: var(--arz-violet-deep);
+  --arz-link-hover: #4a2fc0;
+  --arz-focus: var(--arz-violet-deep);
+
+  --arz-primary: var(--arz-ink);            /* primary actions = ink, as on arzware.net */
+  --arz-primary-hover: var(--arz-lagoon-700);
+  --arz-on-primary: #ffffff;
+  --arz-accent: var(--arz-saffron);         /* the single "act" colour: checkout, current item */
+  --arz-accent-hover: var(--arz-saffron-hover);
+  --arz-on-accent: var(--arz-ink);
+  --arz-accent-text: var(--arz-saffron-deep);
+  --arz-accent-soft: var(--arz-sun-soft);
+
+  /* Status. Functional, not brand: tuned to the palette and to AA. */
+  --arz-success: #13795b;
+  --arz-success-soft: #e3f5ee;
+  --arz-on-success: #ffffff;
+  --arz-warning: var(--arz-saffron-deep);   /* text */
+  --arz-warning-solid: var(--arz-saffron);  /* fills, with ink text */
+  --arz-warning-soft: var(--arz-sun-soft);
+  --arz-danger: #b83a28;
+  --arz-danger-soft: #ffece8;
+  --arz-on-danger: #ffffff;
+  --arz-info: var(--arz-violet-deep);
+  --arz-info-soft: var(--arz-violet-soft);
+  --arz-on-info: #ffffff;
+  --arz-neutral: var(--arz-ink-3);
+  --arz-neutral-soft: var(--arz-mist);
+
+  /* RGB channels, for translucency and the Tailwind bridge */
+  --arz-ink-rgb: 15 36 39;
+  --arz-text-rgb: 15 36 39;
+  --arz-saffron-rgb: 255 178 63;
+  --arz-violet-deep-rgb: 91 63 214;
+  --arz-success-rgb: 19 121 91;
+  --arz-danger-rgb: 184 58 40;
+
+  /* ---- Typography ---------------------------------------------------- */
+  --arz-font-sans: "Arzware Numerals", "DM Sans", "IBM Plex Sans Arabic", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --arz-font-display: "Arzware Numerals", "Sora", "IBM Plex Sans Arabic", "Helvetica Neue", Arial, sans-serif;
+  --arz-font-num: "Arzware Numerals", "IBM Plex Sans Arabic", "DM Sans", ui-monospace, monospace;
+  --arz-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* app: an operational scale (the website scale is for marketing pages) */
+  --arz-text-2xs: 0.6875rem;  /* 11px  micro labels */
+  --arz-text-xs: 0.75rem;     /* 12px  table heads, captions */
+  --arz-text-sm: 0.8125rem;   /* 13px  dense tables, helper text */
+  --arz-text-base: 0.875rem;  /* 14px  body, inputs, menus */
+  --arz-text-md: 1rem;        /* 16px  section headings, touch inputs */
+  --arz-text-lg: 1.125rem;    /* 18px  card titles */
+  --arz-text-xl: 1.375rem;    /* 22px  page titles */
+  --arz-text-2xl: 1.75rem;    /* 28px  key figures */
+  --arz-text-3xl: 2.25rem;    /* 36px  POS amount due */
+  --arz-weight-regular: 400;
+  --arz-weight-medium: 500;
+  --arz-weight-semibold: 600;
+  --arz-weight-bold: 700;
+  --arz-leading-tight: 1.2;
+  --arz-leading-normal: 1.5;
+  --arz-tracking-display: -0.02em;
+  --arz-tracking-label: 0.06em;
+
+  /* ---- Space (4px base, identical to arzware.net) --------------------- */
+  --arz-space-1: 4px;
+  --arz-space-2: 8px;
+  --arz-space-3: 12px;
+  --arz-space-4: 16px;
+  --arz-space-5: 24px;
+  --arz-space-6: 32px;
+  --arz-space-7: 48px;
+  --arz-space-8: 64px;
+
+  /* ---- Shape ---------------------------------------------------------
+     app: tighter than the website (12/24px) — operational density and
+     Swiss precision. Overlays keep the website's 12px. */
+  --arz-radius-xs: 4px;
+  --arz-radius-sm: 6px;    /* buttons, inputs, badges */
+  --arz-radius-md: 8px;    /* cards, dropdowns, tables */
+  --arz-radius-lg: 12px;   /* modals, command palette */
+  --arz-radius-pill: 999px;
+  --arz-border-width: 1px;
+
+  /* ---- Elevation: flat surfaces; shadow only for things that float ---- */
+  --arz-shadow-0: none;
+  --arz-shadow-1: 0 1px 2px rgb(15 36 39 / 0.06);
+  --arz-shadow-2: 0 4px 12px rgb(15 36 39 / 0.08);
+  --arz-shadow-3: 0 8px 24px rgb(15 36 39 / 0.12);   /* arzware.net --shadow, slightly deeper */
+  --arz-ring: 0 0 0 3px rgb(91 63 214 / 0.28);
+
+  /* ---- Motion -------------------------------------------------------- */
+  --arz-ease: cubic-bezier(.2, .8, .2, 1);           /* arzware.net */
+  --arz-duration-fast: 120ms;
+  --arz-duration: 180ms;
+  --arz-duration-slow: 240ms;
+
+  /* ---- Layering (Bootstrap scale, named) ------------------------------ */
+  --arz-z-sidebar: 16;
+  --arz-z-topbar: 10;
+  --arz-z-dropdown: 1000;
+  --arz-z-sticky: 1020;
+  --arz-z-fixed: 1030;
+  --arz-z-modal: 1055;
+  --arz-z-toast: 1090;
+  --arz-z-palette: 1100;
+
+  /* ---- Layout -------------------------------------------------------- */
+  --arz-sidebar-width: 250px;     /* Rocker's geometry, kept to avoid layout regressions */
+  --arz-topbar-height: 60px;
+  --arz-control-height: 38px;
+  --arz-control-height-touch: 48px;
+
+  /* Breakpoints (reference only; CSS variables cannot drive media queries):
+     sm 576 · md 768 · lg 992 · xl 1200 · xxl 1400 — Bootstrap 5 */
+
+  color-scheme: light;
+}
+
+/* ---- Semantic colour (dark) ---------------------------------------- */
+html.dark-theme {
+  --arz-bg: #0a1719;
+  --arz-surface: #102326;
+  --arz-surface-2: #13292d;
+  --arz-surface-sunken: #0c1c1f;
+  --arz-surface-hover: #173236;
+  --arz-border: #21383b;
+  --arz-border-strong: #2e4a4e;
+  --arz-border-input: #5d797c;     /* 3.5:1 on surface */
+  --arz-text: #e8eeed;
+  --arz-text-2: #b8c7c6;
+  --arz-text-muted: #8fa5a4;
+  --arz-text-inverse: var(--arz-ink);
+  --arz-link: #b3a8ff;
+  --arz-link-hover: #d3ccff;
+  --arz-focus: var(--arz-saffron);
+
+  --arz-primary: #e8eeed;
+  --arz-primary-hover: #ffffff;
+  --arz-on-primary: var(--arz-ink);
+  --arz-accent-text: #ffc46b;
+  --arz-accent-soft: rgb(255 178 63 / 0.14);
+
+  --arz-success: #4cc79a;
+  --arz-success-soft: rgb(76 199 154 / 0.14);
+  --arz-on-success: var(--arz-ink);
+  --arz-warning: #ffc46b;
+  --arz-warning-soft: rgb(255 178 63 / 0.14);
+  --arz-danger: #ff8a78;
+  --arz-danger-soft: rgb(255 138 120 / 0.14);
+  --arz-on-danger: var(--arz-ink);
+  --arz-info: #b3a8ff;
+  --arz-info-soft: rgb(179 168 255 / 0.14);
+  --arz-on-info: var(--arz-ink);
+  --arz-neutral: #8fa5a4;
+  --arz-neutral-soft: rgb(143 165 164 / 0.14);
+
+  --arz-text-rgb: 232 238 237;
+  --arz-success-rgb: 76 199 154;
+  --arz-danger-rgb: 255 138 120;
+
+  --arz-shadow-1: 0 1px 2px rgb(0 0 0 / 0.3);
+  --arz-shadow-2: 0 4px 12px rgb(0 0 0 / 0.35);
+  --arz-shadow-3: 0 8px 24px rgb(0 0 0 / 0.45);
+  --arz-ring: 0 0 0 3px rgb(255 178 63 / 0.35);
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --arz-duration-fast: 0ms;
+    --arz-duration: 0ms;
+    --arz-duration-slow: 0ms;
+  }
+}

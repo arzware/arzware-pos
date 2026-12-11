@@ -1,0 +1,14 @@
+# Arzware POS — used only when the web root points at the project root
+# (common on shared hosting). Best practice: point the web root at /public instead.
+
+# Never serve dotfiles (.env, .git …), even if mod_rewrite is unavailable.
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Send every request to public/
+  RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

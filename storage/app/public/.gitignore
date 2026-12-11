@@ -1,0 +1,12 @@
+# Uploaded business files (logos, item photos, signatures, attachments) are
+# never committed. Only the built-in placeholders below are.
+/*
+!/.gitignore
+!/images/
+/images/*
+!/images/noimages/
+!/images/noimages/*
+!/images/avatar/
+/images/avatar/*
+!/images/avatar/noimage/
+!/images/avatar/noimage/*

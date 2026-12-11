@@ -1,0 +1,910 @@
+/*!
+ * Arzware POS — theme layer
+ * Re-skins the Bootstrap 5.3 + Rocker shell (and its plugins) with the Arzware
+ * design system, without touching the markup of the 300+ existing views.
+ * Loaded last. Colours come only from arzware-tokens.css.
+ *
+ * Specificity note: Rocker's dark stylesheet uses selectors such as
+ * `html.dark-theme .card` (0,2,1). Rules prefixed with `:is(html, html.dark-theme)`
+ * carry that same specificity in both modes, so one token-driven rule set
+ * serves light and dark and wins by source order.
+ */
+
+/* ===================================================================
+   1. Bootstrap variable bridge
+   =================================================================== */
+:root,
+html.dark-theme {
+  --bs-body-font-family: var(--arz-font-sans);
+  --bs-font-sans-serif: var(--arz-font-sans);
+  --bs-body-font-size: var(--arz-text-base);
+  --bs-body-line-height: var(--arz-leading-normal);
+  --bs-body-color: var(--arz-text);
+  --bs-body-bg: var(--arz-bg);
+  --bs-emphasis-color: var(--arz-text);
+  --bs-secondary-color: var(--arz-text-muted);
+  --bs-tertiary-color: var(--arz-text-muted);
+  --bs-secondary-bg: var(--arz-surface-sunken);
+  --bs-tertiary-bg: var(--arz-surface-2);
+  --bs-border-color: var(--arz-border);
+  --bs-border-color-translucent: var(--arz-border);
+  --bs-border-radius: var(--arz-radius-sm);
+  --bs-border-radius-sm: var(--arz-radius-xs);
+  --bs-border-radius-lg: var(--arz-radius-md);
+  --bs-border-radius-xl: var(--arz-radius-lg);
+  --bs-link-color: var(--arz-link);
+  --bs-link-hover-color: var(--arz-link-hover);
+  --bs-form-control-bg: var(--arz-surface);
+  --bs-form-control-disabled-bg: var(--arz-surface-sunken);
+  --bs-box-shadow: var(--arz-shadow-2);
+  --bs-box-shadow-sm: var(--arz-shadow-1);
+  --bs-box-shadow-lg: var(--arz-shadow-3);
+  --bs-highlight-bg: var(--arz-accent-soft);
+}
+:root {
+  --bs-primary: #0f2427;        --bs-primary-rgb: 15, 36, 39;
+  --bs-secondary: #5a6e70;      --bs-secondary-rgb: 90, 110, 112;
+  --bs-success: #13795b;        --bs-success-rgb: 19, 121, 91;
+  --bs-danger: #b83a28;         --bs-danger-rgb: 184, 58, 40;
+  --bs-warning: #ffb23f;        --bs-warning-rgb: 255, 178, 63;
+  --bs-info: #5b3fd6;           --bs-info-rgb: 91, 63, 214;
+  --bs-light: #f4f6f5;          --bs-light-rgb: 244, 246, 245;
+  --bs-dark: #0f2427;           --bs-dark-rgb: 15, 36, 39;
+  --bs-body-color-rgb: 15, 36, 39;
+  --bs-body-bg-rgb: 244, 246, 245;
+}
+html.dark-theme {
+  --bs-primary: #e8eeed;        --bs-primary-rgb: 232, 238, 237;
+  --bs-secondary: #8fa5a4;      --bs-secondary-rgb: 143, 165, 164;
+  --bs-success: #4cc79a;        --bs-success-rgb: 76, 199, 154;
+  --bs-danger: #ff8a78;         --bs-danger-rgb: 255, 138, 120;
+  --bs-warning: #ffb23f;        --bs-warning-rgb: 255, 178, 63;
+  --bs-info: #b3a8ff;           --bs-info-rgb: 179, 168, 255;
+  --bs-light: #13292d;          --bs-light-rgb: 19, 41, 45;
+  --bs-dark: #0c1c1f;           --bs-dark-rgb: 12, 28, 31;   /* bg-dark stays dark */
+  --bs-body-color-rgb: 232, 238, 237;
+  --bs-body-bg-rgb: 10, 23, 25;
+}
+
+/* ===================================================================
+   2. Base
+   =================================================================== */
+:is(html, html.dark-theme) body {
+  font-family: var(--arz-font-sans);
+  font-size: var(--arz-text-base);
+  line-height: var(--arz-leading-normal);
+  letter-spacing: 0;
+  color: var(--arz-text);
+  background: var(--arz-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+:is(html, html.dark-theme) a { color: var(--arz-link); text-underline-offset: 3px; }
+:is(html, html.dark-theme) a:hover { color: var(--arz-link-hover); }
+:is(html, html.dark-theme) :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
+  font-family: var(--arz-font-display);
+  font-weight: var(--arz-weight-semibold);
+  letter-spacing: var(--arz-tracking-display);
+  color: var(--arz-text);
+}
+::selection { background: var(--arz-saffron); color: var(--arz-ink); }
+:focus-visible { outline: 2px solid var(--arz-focus); outline-offset: 2px; }
+:is(html, html.dark-theme) .text-muted,
+:is(html, html.dark-theme) .text-secondary { color: var(--arz-text-muted) !important; }
+:is(html, html.dark-theme) hr { border-color: var(--arz-border); opacity: 1; }
+:is(html, html.dark-theme) code { color: var(--arz-violet-deep); }
+.arz-num, .text-end, td.text-end, th.text-end { font-variant-numeric: tabular-nums; }
+
+/* ===================================================================
+   3. Application shell (Rocker)
+   =================================================================== */
+:is(html, html.dark-theme) .wrapper { background: var(--arz-bg); }
+
+/* Sidebar */
+:is(html, html.dark-theme) .sidebar-wrapper {
+  background: var(--arz-surface);
+  border-inline-end: 1px solid var(--arz-border);
+  box-shadow: none;
+}
+:is(html, html.dark-theme) .sidebar-wrapper .sidebar-header {
+  background: var(--arz-surface);
+  border-bottom: 1px solid var(--arz-border);
+  border-inline-end: 1px solid var(--arz-border);
+  gap: var(--arz-space-3);
+  padding-inline: var(--arz-space-4);
+}
+:is(html, html.dark-theme) .sidebar-header .logo-icon {
+  width: 30px; height: 34px; object-fit: contain; flex: 0 0 auto;
+}
+:is(html, html.dark-theme) .sidebar-header .logo-text {
+  margin: 0;
+  font-family: var(--arz-font-display);
+  font-size: 1.0625rem;
+  font-weight: var(--arz-weight-bold);
+  letter-spacing: -0.03em;
+  color: var(--arz-text);
+  white-space: nowrap;
+}
+:is(html, html.dark-theme) .sidebar-header .logo-text .arz-product-tag {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 1px 6px;
+  border-radius: var(--arz-radius-xs);
+  background: var(--arz-saffron);
+  color: var(--arz-ink);
+  font-family: var(--arz-font-sans);
+  font-size: var(--arz-text-2xs);
+  font-weight: var(--arz-weight-bold);
+  letter-spacing: var(--arz-tracking-label);
+  vertical-align: 2px;
+}
+:is(html, html.dark-theme) .sidebar-header .toggle-icon { color: var(--arz-text-muted); font-size: 20px; }
+/* The default Arzware mark has a navy shape that vanishes on dark grounds:
+   swap to the reversed mark in dark mode. Uploaded logos are left alone. */
+.arz-logo-dark { display: none !important; }
+html.dark-theme .arz-logo-light { display: none !important; }
+html.dark-theme .arz-logo-dark { display: inline-block !important; }
+:is(html, html.dark-theme) .sidebar-header .toggle-icon:hover { color: var(--arz-text); }
+
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu { padding: var(--arz-space-2) var(--arz-space-2) var(--arz-space-6); }
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu a {
+  margin: 1px 0;
+  padding: 7px 10px;
+  border-radius: var(--arz-radius-sm);
+  color: var(--arz-text-2);
+  font-size: var(--arz-text-base);
+  font-weight: var(--arz-weight-medium);
+  letter-spacing: 0;
+  transition: background-color var(--arz-duration-fast) var(--arz-ease), color var(--arz-duration-fast) var(--arz-ease);
+}
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu a .parent-icon { font-size: 19px; color: var(--arz-text-muted); line-height: 1; }
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu a .menu-title { margin-inline-start: 12px; }
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu a:hover,
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu a:focus-visible {
+  color: var(--arz-text);
+  background: var(--arz-surface-hover);
+}
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu a:hover .parent-icon { color: var(--arz-text); }
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu .mm-active > a,
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu a:active {
+  color: var(--arz-text);
+  background: var(--arz-surface-hover);
+  font-weight: var(--arz-weight-semibold);
+}
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu .mm-active > a .parent-icon { color: var(--arz-text); }
+/* The current page carries a saffron marker, as the current page does on arzware.net */
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu ul .mm-active > a,
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu > li.mm-active > a:not(.has-arrow) {
+  box-shadow: inset 3px 0 0 var(--arz-saffron);
+}
+:is(html, html.dark-theme)[dir="rtl"] .sidebar-wrapper .metismenu ul .mm-active > a,
+:is(html, html.dark-theme)[dir="rtl"] .sidebar-wrapper .metismenu > li.mm-active > a:not(.has-arrow) {
+  box-shadow: inset -3px 0 0 var(--arz-saffron);
+}
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu ul { padding: 2px 0 4px; background: transparent; border: 0; }
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu ul a {
+  padding: 6px 10px 6px 40px;
+  font-size: var(--arz-text-sm);
+  font-weight: var(--arz-weight-regular);
+  color: var(--arz-text-2);
+}
+:is(html, html.dark-theme)[dir="rtl"] .sidebar-wrapper .metismenu ul a { padding: 6px 40px 6px 10px; }
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu ul a i { font-size: 8px; margin-inline-end: 10px; color: var(--arz-border-strong); }
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu ul .mm-active > a { color: var(--arz-text); font-weight: var(--arz-weight-semibold); background: var(--arz-accent-soft); }
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu ul .mm-active > a i { color: var(--arz-saffron); }
+/* An open sub-group is not the current page: no tint, no marker */
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu ul .mm-active > a.has-arrow { background: transparent; box-shadow: none !important; }
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu ul .mm-active > a.has-arrow i { color: var(--arz-border-strong); }
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu .menu-label {
+  padding: var(--arz-space-4) 10px var(--arz-space-1);
+  color: var(--arz-text-muted);
+  font-size: var(--arz-text-2xs);
+  font-weight: var(--arz-weight-semibold);
+  letter-spacing: var(--arz-tracking-label);
+  text-transform: uppercase;
+}
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu .has-arrow::after { border-color: var(--arz-text-muted); width: .42em; height: .42em; }
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu li.bg-light { background: transparent !important; }
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu li.bg-light > a { background: transparent; }
+/* System items (clear cache, backup) sit in a bare <ul> in the markup: align them with top-level entries */
+:is(html, html.dark-theme) .sidebar-wrapper .metismenu > ul > li > a { padding: 7px 10px; font-size: var(--arz-text-base); font-weight: var(--arz-weight-medium); }
+:is(html, html.dark-theme)[dir="rtl"] .sidebar-wrapper .metismenu > ul > li > a { padding: 7px 10px; }
+
+/* Topbar */
+:is(html, html.dark-theme) .topbar {
+  background: var(--arz-surface);
+  border-bottom: 1px solid var(--arz-border);
+  box-shadow: none;
+}
+:is(html, html.dark-theme) .topbar .navbar { padding-inline: var(--arz-space-4) 0; }
+:is(html, html.dark-theme) .topbar .mobile-toggle-menu { color: var(--arz-text); }
+:is(html, html.dark-theme) .topbar .nav-link,
+:is(html, html.dark-theme) .topbar .dark-mode-icon { color: var(--arz-text-2); }
+:is(html, html.dark-theme) .topbar .nav-link:hover { color: var(--arz-text); }
+:is(html, html.dark-theme) .topbar .btn.radius-30 { border-radius: var(--arz-radius-sm); }
+:is(html, html.dark-theme) .user-box { border-inline-start: 1px solid var(--arz-border); border-inline-end: 0; }
+:is(html, html.dark-theme) .user-img { width: 34px; height: 34px; border: 1px solid var(--arz-border); padding: 0; }
+:is(html, html.dark-theme) .user-info .user-name { color: var(--arz-text); font-size: var(--arz-text-sm); font-weight: var(--arz-weight-semibold); }
+:is(html, html.dark-theme) .user-info .designattion { color: var(--arz-text-muted); font-size: var(--arz-text-xs); }
+/* Low-stock bell: a quiet control; the count carries the signal */
+:is(html, html.dark-theme) .notification-circle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 31px; padding: 0;
+  border-radius: var(--arz-radius-xs) !important;
+  border: 1px solid var(--arz-border-input) !important;
+  background: var(--arz-surface) !important;
+  color: var(--arz-text-2);
+}
+:is(html, html.dark-theme) .notification-circle:hover { background: var(--arz-surface-hover) !important; transform: none; }
+:is(html, html.dark-theme) .notification-circle .bell-icon { margin: 0; color: var(--arz-text-2); font-size: 18px; }
+:is(html, html.dark-theme) .notification-badge {
+  min-width: 18px; height: 18px; padding: 0 4px; border-radius: var(--arz-radius-pill) !important;
+  background: var(--arz-coral); color: var(--arz-ink); font-size: 10px; font-weight: var(--arz-weight-bold);
+}
+:is(html, html.dark-theme) .notification-dropdown { background: var(--arz-surface); border: 1px solid var(--arz-border); box-shadow: var(--arz-shadow-3); }
+:is(html, html.dark-theme) .notification-dropdown .dropdown-item { color: var(--arz-text); border-color: var(--arz-border) !important; }
+:is(html, html.dark-theme) .notification-dropdown .dropdown-item.text-end a { color: var(--arz-link) !important; font-weight: var(--arz-weight-semibold); }
+
+/* Command palette trigger in the topbar */
+.arz-search-trigger {
+  display: inline-flex; align-items: center; gap: var(--arz-space-2);
+  min-width: 260px; height: 36px; padding: 0 var(--arz-space-2) 0 var(--arz-space-3);
+  border: 1px solid var(--arz-border); border-radius: var(--arz-radius-sm);
+  background: var(--arz-surface-2); color: var(--arz-text-muted);
+  font: var(--arz-weight-regular) var(--arz-text-sm) / 1 var(--arz-font-sans);
+  cursor: pointer; transition: border-color var(--arz-duration-fast) var(--arz-ease);
+}
+.arz-search-trigger:hover { border-color: var(--arz-border-input); color: var(--arz-text-2); }
+.arz-search-trigger i { font-size: 17px; }
+.arz-search-trigger kbd, .arz-kbd {
+  margin-inline-start: auto; padding: 2px 6px; border: 1px solid var(--arz-border); border-radius: var(--arz-radius-xs);
+  background: var(--arz-surface); color: var(--arz-text-muted); box-shadow: none;
+  font: var(--arz-weight-semibold) var(--arz-text-2xs) / 1.3 var(--arz-font-sans);
+}
+@media (max-width: 1199.98px) { .arz-search-trigger { min-width: 0; } .arz-search-trigger .arz-search-label, .arz-search-trigger kbd { display: none; } }
+
+/* Page */
+:is(html, html.dark-theme) .page-content { padding: var(--arz-space-5) var(--arz-space-5) var(--arz-space-3); }
+:is(html, html.dark-theme) .page-footer {
+  background: var(--arz-surface);
+  border-top: 1px solid var(--arz-border);
+  color: var(--arz-text-muted);
+  font-size: var(--arz-text-xs);
+  box-shadow: none;
+}
+:is(html, html.dark-theme) .page-breadcrumb .breadcrumb { font-size: var(--arz-text-sm); }
+:is(html, html.dark-theme) .page-breadcrumb .breadcrumb li.breadcrumb-item { font-size: var(--arz-text-sm); color: var(--arz-text-muted); }
+:is(html, html.dark-theme) .page-breadcrumb .breadcrumb li.breadcrumb-item.text-primary { color: var(--arz-text) !important; font-weight: var(--arz-weight-semibold); }
+:is(html, html.dark-theme) .page-breadcrumb .breadcrumb li.breadcrumb-item a { color: var(--arz-text-muted) !important; }
+:is(html, html.dark-theme) .page-breadcrumb .breadcrumb-item + .breadcrumb-item::before { color: var(--arz-border-strong); }
+:is(html, html.dark-theme) .breadcrumb-title { font-family: var(--arz-font-display); font-size: var(--arz-text-lg); border-inline-end: 1px solid var(--arz-border-strong); border-right-width: 0; }
+:is(html, html.dark-theme) .back-to-top { background: var(--arz-ink); color: #fff; border-radius: var(--arz-radius-sm); }
+:is(html, html.dark-theme) .overlay { background: rgb(15 36 39 / 0.45); }
+
+/* Page loader (pace) */
+.pace .pace-progress { background: var(--arz-saffron) !important; height: 3px !important; }
+.pace .pace-activity { display: none !important; }
+
+/* ===================================================================
+   4. Cards
+   =================================================================== */
+:is(html, html.dark-theme) .card {
+  background: var(--arz-surface);
+  border: 1px solid var(--arz-border);
+  border-radius: var(--arz-radius-md);
+  box-shadow: none;
+  margin-bottom: var(--arz-space-5);
+}
+:is(html, html.dark-theme) .card.radius-10,
+:is(html, html.dark-theme) .radius-10 { border-radius: var(--arz-radius-md); }
+:is(html, html.dark-theme) .card-header {
+  background: var(--arz-surface);
+  border-bottom: 1px solid var(--arz-border);
+  padding-block: var(--arz-space-3);
+}
+:is(html, html.dark-theme) .card-header:first-child { border-radius: calc(var(--arz-radius-md) - 1px) calc(var(--arz-radius-md) - 1px) 0 0; }
+:is(html, html.dark-theme) .card-header :is(h5, h6, .h5, .h6) {
+  font-size: var(--arz-text-md);
+  font-weight: var(--arz-weight-semibold);
+  letter-spacing: -0.01em;
+}
+/* Sentence case, as on arzware.net: card titles were forced to uppercase */
+:is(html, html.dark-theme) .card-header .text-uppercase { text-transform: none !important; }
+:is(html, html.dark-theme) .card-footer { background: var(--arz-surface-2); border-top: 1px solid var(--arz-border); }
+:is(html, html.dark-theme) .card-title { font-family: var(--arz-font-display); }
+
+/* Metric cards (dashboard): coloured start border becomes a thin rule */
+:is(html, html.dark-theme) .card.border-start.border-4 { border-inline-start-width: 3px !important; }
+:is(html, html.dark-theme) .card .card-body h4,
+:is(html, html.dark-theme) .card .card-body .h4 { font-family: var(--arz-font-display); font-weight: var(--arz-weight-semibold); }
+
+/* Rocker icon tiles: gradients replaced with flat, quiet tints */
+:is(html, html.dark-theme) .widgets-icons-2 { width: 44px; height: 44px; border-radius: var(--arz-radius-md) !important; font-size: 22px; }
+:is(html, html.dark-theme) .bg-gradient-blues { background: var(--arz-info-soft) !important; color: var(--arz-info) !important; }
+:is(html, html.dark-theme) .bg-gradient-ohhappiness { background: var(--arz-success-soft) !important; color: var(--arz-success) !important; }
+:is(html, html.dark-theme) .bg-gradient-burning { background: var(--arz-danger-soft) !important; color: var(--arz-danger) !important; }
+:is(html, html.dark-theme) .bg-gradient-orange { background: var(--arz-accent-soft) !important; color: var(--arz-accent-text) !important; }
+:is(html, html.dark-theme) :is(.bg-gradient-scooter, .bg-gradient-bloody, .bg-gradient-quepal, .bg-gradient-blooker, .bg-gradient-cosmic, .bg-gradient-moonlit, .bg-gradient-deepblue, .bg-gradient-ibiza, .bg-gradient-kyoto, .bg-gradient-lush) {
+  background: var(--arz-neutral-soft) !important; color: var(--arz-text) !important;
+}
+
+/* ===================================================================
+   5. Buttons
+   =================================================================== */
+:is(html, html.dark-theme) .btn {
+  --bs-btn-font-family: var(--arz-font-sans);
+  --bs-btn-font-weight: var(--arz-weight-semibold);
+  --bs-btn-font-size: var(--arz-text-base);
+  --bs-btn-border-radius: var(--arz-radius-sm);
+  --bs-btn-focus-box-shadow: var(--arz-ring);
+  letter-spacing: 0;
+  transition: background-color var(--arz-duration-fast) var(--arz-ease), border-color var(--arz-duration-fast) var(--arz-ease), color var(--arz-duration-fast) var(--arz-ease);
+}
+:is(html, html.dark-theme) .btn-sm { --bs-btn-font-size: var(--arz-text-sm); --bs-btn-border-radius: var(--arz-radius-xs); }
+:is(html, html.dark-theme) .btn-lg { --bs-btn-font-size: var(--arz-text-md); --bs-btn-border-radius: var(--arz-radius-md); }
+:is(html, html.dark-theme) .btn.radius-30 { border-radius: var(--arz-radius-sm); }
+
+:is(html, html.dark-theme) .btn-primary {
+  --bs-btn-color: var(--arz-on-primary); --bs-btn-bg: var(--arz-primary); --bs-btn-border-color: var(--arz-primary);
+  --bs-btn-hover-color: var(--arz-on-primary); --bs-btn-hover-bg: var(--arz-primary-hover); --bs-btn-hover-border-color: var(--arz-primary-hover);
+  --bs-btn-active-color: var(--arz-on-primary); --bs-btn-active-bg: var(--arz-primary-hover); --bs-btn-active-border-color: var(--arz-primary-hover);
+  --bs-btn-disabled-color: var(--arz-on-primary); --bs-btn-disabled-bg: var(--arz-primary); --bs-btn-disabled-border-color: var(--arz-primary);
+}
+:is(html, html.dark-theme) .btn-outline-primary {
+  --bs-btn-color: var(--arz-primary); --bs-btn-border-color: var(--arz-border-input);
+  --bs-btn-hover-color: var(--arz-on-primary); --bs-btn-hover-bg: var(--arz-primary); --bs-btn-hover-border-color: var(--arz-primary);
+  --bs-btn-active-color: var(--arz-on-primary); --bs-btn-active-bg: var(--arz-primary); --bs-btn-active-border-color: var(--arz-primary);
+  --bs-btn-disabled-color: var(--arz-text-muted); --bs-btn-disabled-border-color: var(--arz-border);
+}
+/* The "act" button: saffron with ink text. Used for POS and checkout. */
+:is(html, html.dark-theme) :is(.btn-warning, .btn-accent, .arz-btn-accent) {
+  --bs-btn-color: var(--arz-on-accent); --bs-btn-bg: var(--arz-accent); --bs-btn-border-color: var(--arz-accent);
+  --bs-btn-hover-color: var(--arz-on-accent); --bs-btn-hover-bg: var(--arz-accent-hover); --bs-btn-hover-border-color: var(--arz-accent-hover);
+  --bs-btn-active-color: var(--arz-on-accent); --bs-btn-active-bg: var(--arz-accent-hover); --bs-btn-active-border-color: var(--arz-accent-hover);
+  --bs-btn-disabled-color: var(--arz-on-accent); --bs-btn-disabled-bg: var(--arz-accent); --bs-btn-disabled-border-color: var(--arz-accent);
+}
+:is(html, html.dark-theme) .btn-outline-warning {
+  --bs-btn-color: var(--arz-accent-text); --bs-btn-border-color: var(--arz-accent);
+  --bs-btn-hover-color: var(--arz-on-accent); --bs-btn-hover-bg: var(--arz-accent); --bs-btn-hover-border-color: var(--arz-accent);
+  --bs-btn-active-color: var(--arz-on-accent); --bs-btn-active-bg: var(--arz-accent); --bs-btn-active-border-color: var(--arz-accent);
+}
+:is(html, html.dark-theme) .btn-success {
+  --bs-btn-color: var(--arz-on-success); --bs-btn-bg: var(--arz-success); --bs-btn-border-color: var(--arz-success);
+  --bs-btn-hover-color: var(--arz-on-success); --bs-btn-hover-bg: color-mix(in srgb, var(--arz-success) 86%, #000); --bs-btn-hover-border-color: color-mix(in srgb, var(--arz-success) 86%, #000);
+  --bs-btn-active-color: var(--arz-on-success); --bs-btn-active-bg: color-mix(in srgb, var(--arz-success) 80%, #000); --bs-btn-active-border-color: color-mix(in srgb, var(--arz-success) 80%, #000);
+  --bs-btn-disabled-color: var(--arz-on-success); --bs-btn-disabled-bg: var(--arz-success); --bs-btn-disabled-border-color: var(--arz-success);
+}
+:is(html, html.dark-theme) .btn-outline-success {
+  --bs-btn-color: var(--arz-success); --bs-btn-border-color: var(--arz-success);
+  --bs-btn-hover-color: var(--arz-on-success); --bs-btn-hover-bg: var(--arz-success); --bs-btn-hover-border-color: var(--arz-success);
+  --bs-btn-active-color: var(--arz-on-success); --bs-btn-active-bg: var(--arz-success); --bs-btn-active-border-color: var(--arz-success);
+}
+:is(html, html.dark-theme) .btn-danger {
+  --bs-btn-color: var(--arz-on-danger); --bs-btn-bg: var(--arz-danger); --bs-btn-border-color: var(--arz-danger);
+  --bs-btn-hover-color: var(--arz-on-danger); --bs-btn-hover-bg: color-mix(in srgb, var(--arz-danger) 86%, #000); --bs-btn-hover-border-color: color-mix(in srgb, var(--arz-danger) 86%, #000);
+  --bs-btn-active-color: var(--arz-on-danger); --bs-btn-active-bg: color-mix(in srgb, var(--arz-danger) 80%, #000); --bs-btn-active-border-color: color-mix(in srgb, var(--arz-danger) 80%, #000);
+  --bs-btn-disabled-color: var(--arz-on-danger); --bs-btn-disabled-bg: var(--arz-danger); --bs-btn-disabled-border-color: var(--arz-danger);
+}
+:is(html, html.dark-theme) .btn-outline-danger {
+  --bs-btn-color: var(--arz-danger); --bs-btn-border-color: var(--arz-danger);
+  --bs-btn-hover-color: var(--arz-on-danger); --bs-btn-hover-bg: var(--arz-danger); --bs-btn-hover-border-color: var(--arz-danger);
+  --bs-btn-active-color: var(--arz-on-danger); --bs-btn-active-bg: var(--arz-danger); --bs-btn-active-border-color: var(--arz-danger);
+}
+:is(html, html.dark-theme) .btn-info {
+  --bs-btn-color: var(--arz-on-info); --bs-btn-bg: var(--arz-info); --bs-btn-border-color: var(--arz-info);
+  --bs-btn-hover-color: var(--arz-on-info); --bs-btn-hover-bg: color-mix(in srgb, var(--arz-info) 86%, #000); --bs-btn-hover-border-color: color-mix(in srgb, var(--arz-info) 86%, #000);
+  --bs-btn-active-color: var(--arz-on-info); --bs-btn-active-bg: color-mix(in srgb, var(--arz-info) 80%, #000); --bs-btn-active-border-color: color-mix(in srgb, var(--arz-info) 80%, #000);
+}
+:is(html, html.dark-theme) .btn-outline-info {
+  --bs-btn-color: var(--arz-info); --bs-btn-border-color: var(--arz-info);
+  --bs-btn-hover-color: var(--arz-on-info); --bs-btn-hover-bg: var(--arz-info); --bs-btn-hover-border-color: var(--arz-info);
+}
+:is(html, html.dark-theme) .btn-secondary {
+  --bs-btn-color: var(--arz-text); --bs-btn-bg: var(--arz-neutral-soft); --bs-btn-border-color: var(--arz-border);
+  --bs-btn-hover-color: var(--arz-text); --bs-btn-hover-bg: var(--arz-surface-hover); --bs-btn-hover-border-color: var(--arz-border-strong);
+  --bs-btn-active-color: var(--arz-text); --bs-btn-active-bg: var(--arz-surface-hover); --bs-btn-active-border-color: var(--arz-border-strong);
+  --bs-btn-disabled-color: var(--arz-text-muted); --bs-btn-disabled-bg: var(--arz-neutral-soft); --bs-btn-disabled-border-color: var(--arz-border);
+}
+:is(html, html.dark-theme) .btn-outline-secondary {
+  --bs-btn-color: var(--arz-text-2); --bs-btn-border-color: var(--arz-border-input);
+  --bs-btn-hover-color: var(--arz-text); --bs-btn-hover-bg: var(--arz-surface-hover); --bs-btn-hover-border-color: var(--arz-border-input);
+  --bs-btn-active-color: var(--arz-text); --bs-btn-active-bg: var(--arz-surface-hover); --bs-btn-active-border-color: var(--arz-border-input);
+}
+:is(html, html.dark-theme) .btn-light, :is(html, html.dark-theme) .btn-white {
+  --bs-btn-color: var(--arz-text); --bs-btn-bg: var(--arz-surface); --bs-btn-border-color: var(--arz-border);
+  --bs-btn-hover-color: var(--arz-text); --bs-btn-hover-bg: var(--arz-surface-hover); --bs-btn-hover-border-color: var(--arz-border-strong);
+  --bs-btn-active-color: var(--arz-text); --bs-btn-active-bg: var(--arz-surface-hover); --bs-btn-active-border-color: var(--arz-border-strong);
+}
+:is(html, html.dark-theme) .btn-dark {
+  --bs-btn-color: var(--arz-on-primary); --bs-btn-bg: var(--arz-primary); --bs-btn-border-color: var(--arz-primary);
+  --bs-btn-hover-color: var(--arz-on-primary); --bs-btn-hover-bg: var(--arz-primary-hover); --bs-btn-hover-border-color: var(--arz-primary-hover);
+}
+:is(html, html.dark-theme) .btn-outline-dark {
+  --bs-btn-color: var(--arz-text); --bs-btn-border-color: var(--arz-border-input);
+  --bs-btn-hover-color: var(--arz-on-primary); --bs-btn-hover-bg: var(--arz-primary); --bs-btn-hover-border-color: var(--arz-primary);
+}
+:is(html, html.dark-theme) .btn-link { --bs-btn-color: var(--arz-link); --bs-btn-hover-color: var(--arz-link-hover); font-weight: var(--arz-weight-medium); }
+/* Rocker's bootstrap-extended.css sets colours on the variants directly
+   (not through --bs-btn-*), so map Bootstrap's own variables back onto the
+   real properties for every standard variant in use. */
+:is(html, html.dark-theme) .btn:is(.btn-primary, .btn-outline-primary, .btn-secondary, .btn-outline-secondary, .btn-success, .btn-outline-success, .btn-danger, .btn-outline-danger, .btn-warning, .btn-outline-warning, .btn-info, .btn-outline-info, .btn-light, .btn-white, .btn-dark, .btn-outline-dark, .btn-accent, .arz-btn-accent) {
+  color: var(--bs-btn-color);
+  background-color: var(--bs-btn-bg, transparent);
+  border-color: var(--bs-btn-border-color);
+  box-shadow: none;
+}
+:is(html, html.dark-theme) .btn:is(.btn-primary, .btn-outline-primary, .btn-secondary, .btn-outline-secondary, .btn-success, .btn-outline-success, .btn-danger, .btn-outline-danger, .btn-warning, .btn-outline-warning, .btn-info, .btn-outline-info, .btn-light, .btn-white, .btn-dark, .btn-outline-dark, .btn-accent, .arz-btn-accent):is(:hover, :focus-visible) {
+  color: var(--bs-btn-hover-color);
+  background-color: var(--bs-btn-hover-bg);
+  border-color: var(--bs-btn-hover-border-color);
+}
+:is(html, html.dark-theme) .btn:is(.btn-primary, .btn-outline-primary, .btn-secondary, .btn-outline-secondary, .btn-success, .btn-outline-success, .btn-danger, .btn-outline-danger, .btn-warning, .btn-outline-warning, .btn-info, .btn-outline-info, .btn-light, .btn-white, .btn-dark, .btn-outline-dark, .btn-accent, .arz-btn-accent):focus-visible {
+  box-shadow: var(--arz-ring);
+}
+:is(html, html.dark-theme) .btn:is(.btn-primary, .btn-outline-primary, .btn-secondary, .btn-outline-secondary, .btn-success, .btn-outline-success, .btn-danger, .btn-outline-danger, .btn-warning, .btn-outline-warning, .btn-info, .btn-outline-info, .btn-light, .btn-white, .btn-dark, .btn-outline-dark, .btn-accent, .arz-btn-accent):is(:active, .active, .show) {
+  color: var(--bs-btn-active-color);
+  background-color: var(--bs-btn-active-bg);
+  border-color: var(--bs-btn-active-border-color);
+}
+:is(html, html.dark-theme) .btn:is(.btn-primary, .btn-outline-primary, .btn-secondary, .btn-outline-secondary, .btn-success, .btn-outline-success, .btn-danger, .btn-outline-danger, .btn-warning, .btn-outline-warning, .btn-info, .btn-outline-info, .btn-light, .btn-white, .btn-dark, .btn-outline-dark, .btn-accent, .arz-btn-accent):is(:disabled, .disabled) {
+  color: var(--bs-btn-disabled-color, var(--bs-btn-color));
+  background-color: var(--bs-btn-disabled-bg, var(--bs-btn-bg, transparent));
+  border-color: var(--bs-btn-disabled-border-color, var(--bs-btn-border-color));
+}
+:is(html, html.dark-theme) .btn:is(.btn-outline-primary, .btn-outline-secondary, .btn-outline-success, .btn-outline-danger, .btn-outline-warning, .btn-outline-info, .btn-outline-dark) { --bs-btn-bg: transparent; --bs-btn-disabled-bg: transparent; }
+
+/* Rocker soft ("inverse") buttons */
+:is(html, html.dark-theme) .btn-inverse-primary { color: var(--arz-text); background: var(--arz-neutral-soft); border-color: transparent; }
+:is(html, html.dark-theme) .btn-inverse-success { color: var(--arz-success); background: var(--arz-success-soft); border-color: transparent; }
+:is(html, html.dark-theme) .btn-inverse-danger { color: var(--arz-danger); background: var(--arz-danger-soft); border-color: transparent; }
+:is(html, html.dark-theme) .btn-inverse-warning { color: var(--arz-accent-text); background: var(--arz-accent-soft); border-color: transparent; }
+:is(html, html.dark-theme) .btn-inverse-info { color: var(--arz-info); background: var(--arz-info-soft); border-color: transparent; }
+
+/* ===================================================================
+   6. Forms
+   =================================================================== */
+:is(html, html.dark-theme) :is(.form-control, .form-select) {
+  min-height: var(--arz-control-height);
+  border: 1px solid var(--arz-border-input);
+  border-radius: var(--arz-radius-sm);
+  background-color: var(--arz-surface);
+  color: var(--arz-text);
+  font-size: var(--arz-text-base);
+  box-shadow: none;
+  transition: border-color var(--arz-duration-fast) var(--arz-ease), box-shadow var(--arz-duration-fast) var(--arz-ease);
+}
+:is(html, html.dark-theme) .form-control-sm, :is(html, html.dark-theme) .form-select-sm { min-height: 31px; font-size: var(--arz-text-sm); border-radius: var(--arz-radius-xs); }
+:is(html, html.dark-theme) :is(.form-control, .form-select):focus {
+  border-color: var(--arz-focus);
+  box-shadow: var(--arz-ring);
+  background-color: var(--arz-surface);
+  color: var(--arz-text);
+}
+:is(html, html.dark-theme) :is(.form-control, .form-select):disabled,
+:is(html, html.dark-theme) .form-control[readonly] { background-color: var(--arz-surface-sunken); color: var(--arz-text-2); }
+/* Date pickers are readonly by design but interactive: they must not look disabled */
+:is(html, html.dark-theme) .form-control.flatpickr-input[readonly]:not(:disabled):not(.no-pointer) { background-color: var(--arz-surface); color: var(--arz-text); cursor: pointer; }
+:is(html, html.dark-theme) .form-control::placeholder { color: var(--arz-text-muted); opacity: .8; }
+:is(html, html.dark-theme) .form-label, :is(html, html.dark-theme) label {
+  color: var(--arz-text-2);
+  font-size: var(--arz-text-sm);
+  font-weight: var(--arz-weight-medium);
+}
+:is(html, html.dark-theme) .input-group-text {
+  background: var(--arz-surface-sunken);
+  border: 1px solid var(--arz-border-input);
+  color: var(--arz-text-2);
+  border-radius: var(--arz-radius-sm);
+}
+:is(html, html.dark-theme) .form-check-input { border-color: var(--arz-border-input); background-color: var(--arz-surface); }
+:is(html, html.dark-theme) .form-check-input:checked { background-color: var(--arz-primary); border-color: var(--arz-primary); }
+:is(html, html.dark-theme) .form-check-input:focus { border-color: var(--arz-focus); box-shadow: var(--arz-ring); }
+:is(html, html.dark-theme) .form-switch .form-check-input:checked { background-color: var(--arz-success); border-color: var(--arz-success); }
+:is(html, html.dark-theme) :is(.is-invalid, .was-validated :invalid) { border-color: var(--arz-danger) !important; }
+:is(html, html.dark-theme) .invalid-feedback, :is(html, html.dark-theme) .text-danger { color: var(--arz-danger) !important; }
+:is(html, html.dark-theme) .custom-border-primary { border-color: var(--arz-focus) !important; }
+
+/* Select2 (bootstrap-5 theme) */
+:is(html, html.dark-theme) .select2-container--bootstrap-5 .select2-selection {
+  min-height: var(--arz-control-height);
+  border-color: var(--arz-border-input);
+  border-radius: var(--arz-radius-sm);
+  background-color: var(--arz-surface);
+  color: var(--arz-text);
+  font-size: var(--arz-text-base);
+}
+:is(html, html.dark-theme) .select2-container--bootstrap-5.select2-container--focus .select2-selection,
+:is(html, html.dark-theme) .select2-container--bootstrap-5.select2-container--open .select2-selection { border-color: var(--arz-focus); box-shadow: var(--arz-ring); }
+:is(html, html.dark-theme) .select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered { color: var(--arz-text); }
+:is(html, html.dark-theme) .select2-container--bootstrap-5 .select2-dropdown {
+  border-color: var(--arz-border); border-radius: var(--arz-radius-md); background: var(--arz-surface); color: var(--arz-text); box-shadow: var(--arz-shadow-3);
+}
+:is(html, html.dark-theme) .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--highlighted { background: var(--arz-surface-hover); color: var(--arz-text); }
+:is(html, html.dark-theme) .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected { background: var(--arz-primary); color: var(--arz-on-primary); }
+:is(html, html.dark-theme) .select2-container--bootstrap-5 .select2-dropdown .select2-search .select2-search__field { border-color: var(--arz-border-input); border-radius: var(--arz-radius-sm); background: var(--arz-surface); color: var(--arz-text); }
+:is(html, html.dark-theme) .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__rendered .select2-selection__choice { border-color: var(--arz-border); background: var(--arz-surface-sunken); color: var(--arz-text); border-radius: var(--arz-radius-xs); }
+
+/* jQuery UI autocomplete */
+:is(html, html.dark-theme) .ui-autocomplete.ui-menu { border: 1px solid var(--arz-border); border-radius: var(--arz-radius-md); background: var(--arz-surface); box-shadow: var(--arz-shadow-3); padding: 4px; font-family: var(--arz-font-sans); font-size: var(--arz-text-sm); }
+:is(html, html.dark-theme) .ui-menu .ui-menu-item-wrapper { border-radius: var(--arz-radius-xs); color: var(--arz-text); border: 0; padding: 6px 8px; }
+:is(html, html.dark-theme) .ui-menu .ui-menu-item-wrapper.ui-state-active { background: var(--arz-surface-hover); color: var(--arz-text); border: 0; margin: 0; }
+
+/* Flatpickr */
+.flatpickr-calendar { font-family: var(--arz-font-sans); border-radius: var(--arz-radius-md); box-shadow: var(--arz-shadow-3); border: 1px solid var(--arz-border); }
+.flatpickr-day.selected, .flatpickr-day.selected:hover, .flatpickr-day.startRange, .flatpickr-day.endRange { background: var(--arz-primary); border-color: var(--arz-primary); color: var(--arz-on-primary); }
+.flatpickr-day.today { border-color: var(--arz-saffron); }
+html.dark-theme .flatpickr-calendar { background: var(--arz-surface); color: var(--arz-text); }
+html.dark-theme .flatpickr-day, html.dark-theme .flatpickr-weekday, html.dark-theme .flatpickr-current-month, html.dark-theme .flatpickr-monthDropdown-months { color: var(--arz-text); }
+html.dark-theme .flatpickr-day:hover { background: var(--arz-surface-hover); }
+
+/* ===================================================================
+   7. Tables + DataTables
+   =================================================================== */
+:is(html, html.dark-theme) .table {
+  --bs-table-color: var(--arz-text);
+  --bs-table-bg: var(--arz-surface);
+  --bs-table-border-color: var(--arz-border);
+  --bs-table-striped-bg: var(--arz-surface-2);
+  --bs-table-striped-color: var(--arz-text);
+  --bs-table-hover-bg: var(--arz-surface-hover);
+  --bs-table-hover-color: var(--arz-text);
+  --bs-table-active-bg: var(--arz-accent-soft);
+  color: var(--arz-text);
+  border-color: var(--arz-border);
+  font-size: var(--arz-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+:is(html, html.dark-theme) .table > :not(caption) > * > * { padding: .55rem .75rem; border-color: var(--arz-border); }
+:is(html, html.dark-theme) .table > thead > tr > th,
+:is(html, html.dark-theme) .table thead th,
+:is(html, html.dark-theme) table.dataTable thead > tr > th {
+  background: var(--arz-surface-sunken) !important;
+  color: var(--arz-text-2);
+  font-size: var(--arz-text-xs);
+  font-weight: var(--arz-weight-semibold);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  border-bottom-width: 1px;
+  vertical-align: middle;
+}
+:is(html, html.dark-theme) .table > tbody > tr > td { vertical-align: middle; }
+:is(html, html.dark-theme) .table-bordered > :not(caption) > * { border-color: var(--arz-border); }
+:is(html, html.dark-theme) .table.border, :is(html, html.dark-theme) .table-bordered { border-color: var(--arz-border) !important; }
+:is(html, html.dark-theme) .table-responsive { border-radius: var(--arz-radius-md); }
+:is(html, html.dark-theme) table.dataTable > tbody > tr.selected > * { box-shadow: inset 0 0 0 9999px var(--arz-accent-soft); color: var(--arz-text); }
+:is(html, html.dark-theme) table.dataTable thead > tr > th.sorting::before,
+:is(html, html.dark-theme) table.dataTable thead > tr > th.sorting::after { opacity: .25; }
+:is(html, html.dark-theme) table.dataTable thead > tr > th.sorting_asc::before,
+:is(html, html.dark-theme) table.dataTable thead > tr > th.sorting_desc::after { opacity: .9; color: var(--arz-text); }
+:is(html, html.dark-theme) .dataTables_wrapper .dataTables_length,
+:is(html, html.dark-theme) .dataTables_wrapper .dataTables_filter,
+:is(html, html.dark-theme) .dataTables_wrapper .dataTables_info { color: var(--arz-text-muted); font-size: var(--arz-text-sm); }
+:is(html, html.dark-theme) .dataTables_wrapper .dataTables_filter input { min-width: 220px; margin-inline-start: .5em; }
+:is(html, html.dark-theme) .dataTables_wrapper .dataTables_processing {
+  background: var(--arz-surface); color: var(--arz-text); border: 1px solid var(--arz-border); border-radius: var(--arz-radius-md); box-shadow: var(--arz-shadow-3);
+}
+tr.highlight { animation: arz-row-in var(--arz-duration-slow) var(--arz-ease); }
+@keyframes arz-row-in { from { background-color: var(--arz-accent-soft); } to { background-color: transparent; } }
+
+/* Pagination */
+:is(html, html.dark-theme) .pagination {
+  --bs-pagination-color: var(--arz-text-2);
+  --bs-pagination-bg: var(--arz-surface);
+  --bs-pagination-border-color: var(--arz-border);
+  --bs-pagination-hover-color: var(--arz-text);
+  --bs-pagination-hover-bg: var(--arz-surface-hover);
+  --bs-pagination-hover-border-color: var(--arz-border);
+  --bs-pagination-focus-box-shadow: var(--arz-ring);
+  --bs-pagination-active-color: var(--arz-on-primary);
+  --bs-pagination-active-bg: var(--arz-primary);
+  --bs-pagination-active-border-color: var(--arz-primary);
+  --bs-pagination-disabled-color: var(--arz-text-muted);
+  --bs-pagination-disabled-bg: var(--arz-surface-2);
+  --bs-pagination-disabled-border-color: var(--arz-border);
+  --bs-pagination-font-size: var(--arz-text-sm);
+  --bs-pagination-border-radius: var(--arz-radius-sm);
+}
+
+/* ===================================================================
+   8. Badges, alerts, status
+   =================================================================== */
+:is(html, html.dark-theme) .badge {
+  border-radius: var(--arz-radius-xs);
+  font-family: var(--arz-font-sans);
+  font-size: var(--arz-text-2xs);
+  font-weight: var(--arz-weight-semibold);
+  letter-spacing: 0.02em;
+  padding: .35em .6em;
+}
+:is(html, html.dark-theme) .badge.rounded-pill { border-radius: var(--arz-radius-pill) !important; }
+:is(html, html.dark-theme) .badge.p-2.px-3 { padding: .4em .8em !important; }
+:is(html, html.dark-theme) .badge.text-uppercase { letter-spacing: var(--arz-tracking-label); }
+:is(html, html.dark-theme) .badge.bg-warning { color: var(--arz-ink) !important; }
+:is(html, html.dark-theme) .badge.bg-light { color: var(--arz-text) !important; }
+/* Soft status tints used by the list screens (paid / partial / unpaid …) */
+:is(html, html.dark-theme) .bg-light-success { background-color: var(--arz-success-soft) !important; }
+:is(html, html.dark-theme) .bg-light-danger { background-color: var(--arz-danger-soft) !important; }
+:is(html, html.dark-theme) .bg-light-warning { background-color: var(--arz-warning-soft) !important; }
+:is(html, html.dark-theme) .bg-light-info { background-color: var(--arz-info-soft) !important; }
+:is(html, html.dark-theme) .bg-light-primary { background-color: var(--arz-neutral-soft) !important; }
+:is(html, html.dark-theme) .bg-light-secondary, :is(html, html.dark-theme) .bg-light-transparent { background-color: var(--arz-neutral-soft) !important; }
+:is(html, html.dark-theme) .text-success { color: var(--arz-success) !important; }
+:is(html, html.dark-theme) .text-warning { color: var(--arz-warning) !important; }
+:is(html, html.dark-theme) .text-info { color: var(--arz-info) !important; }
+:is(html, html.dark-theme) .text-primary { color: var(--arz-text) !important; }
+html.dark-theme .text-dark { color: var(--arz-text) !important; }
+html.dark-theme .bg-dark { background-color: var(--arz-surface-sunken) !important; }
+:is(html, html.dark-theme) a.text-primary { color: var(--arz-link) !important; }
+:is(html, html.dark-theme) .border-success { border-color: var(--arz-success) !important; }
+:is(html, html.dark-theme) .border-danger { border-color: var(--arz-danger) !important; }
+:is(html, html.dark-theme) .border-warning { border-color: var(--arz-saffron) !important; }
+:is(html, html.dark-theme) .border-info { border-color: var(--arz-info) !important; }
+:is(html, html.dark-theme) .border-primary { border-color: var(--arz-primary) !important; }
+:is(html, html.dark-theme) .bg-primary { background-color: var(--arz-primary) !important; color: var(--arz-on-primary); }
+:is(html, html.dark-theme) .bg-success { background-color: var(--arz-success) !important; }
+:is(html, html.dark-theme) .bg-danger { background-color: var(--arz-danger) !important; }
+:is(html, html.dark-theme) .bg-warning { background-color: var(--arz-saffron) !important; }
+:is(html, html.dark-theme) .bg-info { background-color: var(--arz-info) !important; }
+
+:is(html, html.dark-theme) .alert {
+  --bs-alert-border-radius: var(--arz-radius-md);
+  border: 1px solid var(--arz-border);
+  border-inline-start-width: 3px;
+  font-size: var(--arz-text-sm);
+}
+:is(html, html.dark-theme) .alert-success { background: var(--arz-success-soft); color: var(--arz-text); border-inline-start-color: var(--arz-success); }
+:is(html, html.dark-theme) .alert-danger { background: var(--arz-danger-soft); color: var(--arz-text); border-inline-start-color: var(--arz-danger); }
+:is(html, html.dark-theme) .alert-warning { background: var(--arz-warning-soft); color: var(--arz-text); border-inline-start-color: var(--arz-saffron); }
+:is(html, html.dark-theme) .alert-info, :is(html, html.dark-theme) .alert-primary { background: var(--arz-info-soft); color: var(--arz-text); border-inline-start-color: var(--arz-info); }
+/* "alert … bg-danger" combinations keep their solid fill but follow the tokens */
+:is(html, html.dark-theme) .alert.bg-danger { background: var(--arz-danger) !important; border-color: var(--arz-danger); }
+:is(html, html.dark-theme) .alert.bg-success { background: var(--arz-success) !important; border-color: var(--arz-success); }
+
+/* ===================================================================
+   9. Overlays: dropdowns, modals, popovers, tooltips, toasts, dialogs
+   =================================================================== */
+:is(html, html.dark-theme) .dropdown-menu {
+  --bs-dropdown-bg: var(--arz-surface);
+  --bs-dropdown-color: var(--arz-text);
+  --bs-dropdown-border-color: var(--arz-border);
+  --bs-dropdown-link-color: var(--arz-text);
+  --bs-dropdown-link-hover-color: var(--arz-text);
+  --bs-dropdown-link-hover-bg: var(--arz-surface-hover);
+  --bs-dropdown-link-active-color: var(--arz-on-primary);
+  --bs-dropdown-link-active-bg: var(--arz-primary);
+  --bs-dropdown-divider-bg: var(--arz-border);
+  --bs-dropdown-font-size: var(--arz-text-sm);
+  border: 1px solid var(--arz-border);
+  border-radius: var(--arz-radius-md);
+  box-shadow: var(--arz-shadow-3);
+  padding: 4px;
+  background: var(--arz-surface);
+}
+:is(html, html.dark-theme) .dropdown-item { border-radius: var(--arz-radius-xs); padding: 6px 10px; color: var(--arz-text); }
+:is(html, html.dark-theme) .dropdown-item:hover, :is(html, html.dark-theme) .dropdown-item:focus { background: var(--arz-surface-hover); color: var(--arz-text); }
+:is(html, html.dark-theme) .topbar .navbar .dropdown-menu::after { border-top-color: var(--arz-border); border-left-color: var(--arz-border); background: var(--arz-surface); }
+
+:is(html, html.dark-theme) .modal-content {
+  background: var(--arz-surface);
+  color: var(--arz-text);
+  border: 1px solid var(--arz-border);
+  border-radius: var(--arz-radius-lg);
+  box-shadow: var(--arz-shadow-3);
+}
+:is(html, html.dark-theme) .modal-header { border-bottom: 1px solid var(--arz-border); padding: var(--arz-space-4) var(--arz-space-5); }
+:is(html, html.dark-theme) .modal-title { font-family: var(--arz-font-display); font-size: var(--arz-text-md); font-weight: var(--arz-weight-semibold); }
+:is(html, html.dark-theme) .modal-footer { border-top: 1px solid var(--arz-border); background: var(--arz-surface-2); border-radius: 0 0 var(--arz-radius-lg) var(--arz-radius-lg); }
+.modal-backdrop.show { opacity: .5; background: var(--arz-ink); }
+:is(html, html.dark-theme) .btn-close:focus { box-shadow: var(--arz-ring); }
+
+:is(html, html.dark-theme) .nav-tabs { border-bottom: 1px solid var(--arz-border); }
+:is(html, html.dark-theme) .nav-tabs .nav-link { color: var(--arz-text-2); border: 0; border-bottom: 2px solid transparent; font-weight: var(--arz-weight-medium); }
+:is(html, html.dark-theme) .nav-tabs .nav-link:hover { color: var(--arz-text); border-bottom-color: var(--arz-border-strong); }
+:is(html, html.dark-theme) .nav-tabs .nav-link.active { color: var(--arz-text); background: transparent; border-bottom-color: var(--arz-saffron); font-weight: var(--arz-weight-semibold); }
+:is(html, html.dark-theme) .nav-pills .nav-link.active, :is(html, html.dark-theme) .nav-pills .show > .nav-link { background: var(--arz-primary); color: var(--arz-on-primary); }
+
+.tooltip { --bs-tooltip-bg: var(--arz-ink); --bs-tooltip-color: #fff; --bs-tooltip-font-size: var(--arz-text-xs); --bs-tooltip-border-radius: var(--arz-radius-xs); font-family: var(--arz-font-sans); }
+.popover { --bs-popover-border-color: var(--arz-border); --bs-popover-border-radius: var(--arz-radius-md); --bs-popover-font-size: var(--arz-text-sm); --bs-popover-bg: var(--arz-surface); --bs-popover-body-color: var(--arz-text); box-shadow: var(--arz-shadow-3); font-family: var(--arz-font-sans); }
+
+/* iziToast */
+.iziToast { font-family: var(--arz-font-sans) !important; border-radius: var(--arz-radius-md) !important; box-shadow: var(--arz-shadow-3) !important; }
+.iziToast > .iziToast-body .iziToast-title { font-weight: var(--arz-weight-semibold) !important; }
+
+/* SweetAlert (v1) */
+.swal-overlay { background-color: rgb(15 36 39 / 0.5); }
+.swal-modal { border-radius: var(--arz-radius-lg); font-family: var(--arz-font-sans); background: var(--arz-surface); }
+.swal-title { font-family: var(--arz-font-display); color: var(--arz-text); font-weight: var(--arz-weight-semibold); letter-spacing: var(--arz-tracking-display); }
+.swal-text { color: var(--arz-text-2); font-family: var(--arz-font-sans); }
+.swal-button { border-radius: var(--arz-radius-sm); background: var(--arz-primary); color: var(--arz-on-primary); font-weight: var(--arz-weight-semibold); font-family: var(--arz-font-sans); }
+.swal-button:not([disabled]):hover { background: var(--arz-primary-hover); }
+.swal-button--cancel { background: var(--arz-neutral-soft); color: var(--arz-text); }
+.swal-button--cancel:not([disabled]):hover { background: var(--arz-surface-hover); }
+.swal-button--danger { background: var(--arz-danger); color: var(--arz-on-danger); }
+.swal-button:focus { box-shadow: var(--arz-ring); }
+
+/* Spinner overlay from custom.css */
+#spinner-overlay { background-color: rgb(15 36 39 / 0.55); }
+
+/* ===================================================================
+   10. Charts (Chart.js canvases inherit the font via JS — see arzware-ui.js)
+   =================================================================== */
+
+/* ===================================================================
+   11. Point of sale terminal
+   The terminal keeps its own layout (app-pos); these rules give it the
+   product's type, a calm ground and an unmistakable checkout action.
+   =================================================================== */
+body.arz-pos { background: var(--arz-bg); }
+body.arz-pos .navbar.fixed-top { background: var(--arz-surface) !important; border-bottom: 1px solid var(--arz-border); box-shadow: none !important; }
+body.arz-pos .navbar .logo-text { font-family: var(--arz-font-display); font-weight: var(--arz-weight-bold); letter-spacing: -0.03em; color: var(--arz-text); margin: 0; display: inline-flex; align-items: center; gap: 10px; }
+body.arz-pos .navbar .logo-text img { height: 28px; width: auto; }
+body.arz-pos .navbar .nav-link { color: var(--arz-text-2); font-weight: var(--arz-weight-medium); font-size: var(--arz-text-sm); }
+body.arz-pos .navbar .nav-link:hover { color: var(--arz-text); }
+body.arz-pos :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), .form-control, .form-select) { min-height: 40px; }
+body.arz-pos :is(input[type="checkbox"], input[type="radio"]) { min-height: 0; }
+/* Calculator toggle: a quiet square control, no scaling or pulse */
+body.arz-pos #calculator-toggle {
+  left: 0; width: 38px; height: 38px; border-radius: var(--arz-radius-sm);
+  background: var(--arz-surface); border: 1px solid var(--arz-border-input); box-shadow: none; animation: none !important;
+}
+body.arz-pos #calculator-toggle:hover { transform: none; background: var(--arz-surface-hover); }
+body.arz-pos #calculator-toggle .bx-calculator { color: var(--arz-text) !important; font-size: 1.3em; }
+body.arz-pos .hand-btn { border-radius: var(--arz-radius-sm) !important; }
+body.arz-pos .table { font-size: var(--arz-text-base); }
+body.arz-pos :is(.btn-lg, .btn) { min-height: 38px; }
+body.arz-pos .btn:not(.d-none):not(.dropdown-toggle) { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+@media (pointer: coarse) {
+  body.arz-pos :is(.btn, .form-control, .form-select, .nav-link) { min-height: var(--arz-control-height-touch); }
+}
+/* Terminal navigation: calm links instead of gradient pills that scale on hover */
+body.arz-pos .navbar-nav > li.nav-item {
+  margin: 0 2px; background: transparent; border: 0; border-radius: var(--arz-radius-sm);
+  box-shadow: none; transform: none !important; animation: none !important;
+}
+body.arz-pos .navbar-nav > li.nav-item > a.nav-link {
+  padding: 8px 12px; border-radius: var(--arz-radius-sm); letter-spacing: 0;
+  color: var(--arz-text-2) !important; font-size: var(--arz-text-sm); font-weight: var(--arz-weight-medium);
+}
+body.arz-pos .navbar-nav > li.nav-item > a.nav-link i { color: var(--arz-text-muted); margin-inline-end: 6px; margin-right: 0; font-size: 1.15em; }
+:is(html, html.dark-theme)[dir="rtl"] body.arz-pos .navbar-nav > li.nav-item > a.nav-link i { margin-left: 6px; }
+body.arz-pos .navbar-nav > li.nav-item:hover,
+body.arz-pos .navbar-nav > li.nav-item:focus-within,
+body.arz-pos .navbar-nav > li.nav-item.active { background: var(--arz-surface-hover); box-shadow: none; transform: none; }
+body.arz-pos .navbar-nav > li.nav-item:hover > a.nav-link,
+body.arz-pos .navbar-nav > li.nav-item:focus-within > a.nav-link,
+body.arz-pos .navbar-nav > li.nav-item > a.nav-link.active { color: var(--arz-text) !important; background: transparent; box-shadow: none; }
+/* Close cash: a clear action with a saffron edge; the constant pulse is gone */
+body.arz-pos .navbar-nav > li.nav-item-close-cash { background: var(--arz-surface); border: 1px solid var(--arz-saffron); box-shadow: none; animation: none !important; }
+body.arz-pos .navbar-nav > li.nav-item-close-cash > a.nav-link { color: var(--arz-text) !important; font-weight: var(--arz-weight-semibold); letter-spacing: 0; }
+body.arz-pos .navbar-nav > li.nav-item-close-cash > a.nav-link i { color: var(--arz-accent-text) !important; margin-right: 0; }
+/* Legacy #979797 greys → tokens */
+body.arz-pos #invoiceItemsTable thead th,
+html.dark-theme body.arz-pos #invoiceItemsTable thead th {
+  background: var(--arz-surface-sunken) !important; color: var(--arz-text-2); box-shadow: inset 0 -1px 0 var(--arz-border);
+  font-size: var(--arz-text-xs); font-weight: var(--arz-weight-semibold);
+}
+body.arz-pos td { border-color: var(--arz-border); }
+body.arz-pos .input-group .datepicker[disabled],
+body.arz-pos .no-pointer,
+body.arz-pos .input-group #input-near-focus { background: var(--arz-surface-sunken); color: var(--arz-text-2); border-color: var(--arz-border-input); }
+body.arz-pos .dropdown-toggle { background: var(--arz-surface-sunken); border: 1px solid var(--arz-border-input); color: var(--arz-text); }
+body.arz-pos .bx-sort { color: var(--arz-text); }
+body.arz-pos .dropdown-item.active { background: var(--arz-surface-hover); color: var(--arz-text) !important; }
+body.arz-pos .pos-pending-badge { background: var(--arz-saffron); color: var(--arz-ink); }
+/* Calculator keys: flat, tactile, no gradients or scaling */
+body.arz-pos .calc-btn {
+  background: var(--arz-surface-2); color: var(--arz-text); border: 1px solid var(--arz-border);
+  border-radius: var(--arz-radius-sm); box-shadow: none; letter-spacing: 0; font-family: var(--arz-font-num);
+}
+body.arz-pos .calc-btn:hover, body.arz-pos .calc-btn:focus { background: var(--arz-surface-hover); color: var(--arz-text); box-shadow: none; transform: none; }
+body.arz-pos .calc-btn:active { background: var(--arz-ink); color: #fff; transform: none; }
+body.arz-pos .calculator-popup { background: var(--arz-surface); border: 1px solid var(--arz-border); border-radius: var(--arz-radius-lg); box-shadow: var(--arz-shadow-3); }
+body.arz-pos .calculator-header { background: var(--arz-surface-2); color: var(--arz-text); border-bottom: 1px solid var(--arz-border); }
+body.arz-pos .calc-display { font-family: var(--arz-font-num); }
+body.arz-pos #calc-equals, body.arz-pos #calc-equals:hover, body.arz-pos #calc-equals:focus { background: var(--arz-saffron); color: var(--arz-ink); border-color: var(--arz-saffron); }
+body.arz-pos #calc-equals:active { background: var(--arz-saffron-hover); }
+/* The amount due reads first */
+body.arz-pos #submit_form_with_print { min-height: 44px; font-size: var(--arz-text-md); }
+
+/* ===================================================================
+   12. Authentication screens
+   =================================================================== */
+.arz-auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(380px, 0.9fr);
+  background: var(--arz-surface);
+}
+.arz-auth__brand {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: var(--arz-space-7);
+  background: var(--arz-ink);
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+.arz-auth__brand::after {
+  /* the wave from the Arzware mark, as a quiet field */
+  content: "";
+  position: absolute; inset: auto -10% -18% -10%; height: 70%;
+  background: radial-gradient(60% 60% at 30% 70%, rgb(255 178 63 / 0.20), transparent 70%),
+              radial-gradient(50% 50% at 80% 80%, rgb(109 93 252 / 0.20), transparent 70%);
+  z-index: -1;
+}
+.arz-auth__lockup { height: 44px; width: auto; }
+.arz-auth__statement { max-width: 30rem; }
+.arz-auth__eyebrow {
+  display: inline-block; margin-bottom: var(--arz-space-4);
+  color: var(--arz-saffron); font-size: var(--arz-text-xs); font-weight: var(--arz-weight-semibold);
+  letter-spacing: var(--arz-tracking-label); text-transform: uppercase;
+}
+.arz-auth__title {
+  margin: 0 0 var(--arz-space-4);
+  font-family: var(--arz-font-display); font-weight: var(--arz-weight-semibold);
+  font-size: clamp(2rem, 1.3rem + 2.2vw, 3.25rem); line-height: 1.05; letter-spacing: -0.04em; color: #fff !important;
+}
+.arz-auth__lead { color: rgb(255 255 255 / 0.74); font-size: var(--arz-text-md); line-height: 1.55; max-width: 28rem; }
+.arz-auth__pillars { display: flex; flex-wrap: wrap; gap: var(--arz-space-2); margin: var(--arz-space-5) 0 0; padding: 0; list-style: none; }
+.arz-auth__pillars li { padding: 6px 12px; border: 1px solid rgb(255 255 255 / 0.18); border-radius: var(--arz-radius-pill); font-size: var(--arz-text-sm); color: rgb(255 255 255 / 0.86); }
+.arz-auth__foot { display: flex; justify-content: space-between; gap: var(--arz-space-4); color: rgb(255 255 255 / 0.6); font-size: var(--arz-text-xs); }
+:is(html, html.dark-theme) .arz-auth__foot a { color: rgb(255 255 255 / 0.8); text-decoration: none; }
+:is(html, html.dark-theme) .arz-auth__foot a:hover { color: var(--arz-saffron); }
+:is(html, html.dark-theme) .arz-auth__brand :focus-visible { outline-color: var(--arz-saffron); }
+.arz-auth__panel { display: flex; align-items: center; justify-content: center; padding: var(--arz-space-6) var(--arz-space-5); background: var(--arz-surface); }
+.arz-auth__form { width: 100%; max-width: 380px; }
+.arz-auth__form .arz-auth__app-logo { height: 48px; width: auto; max-width: 180px; object-fit: contain; margin-bottom: var(--arz-space-4); }
+.arz-auth__form h1 { font-size: var(--arz-text-xl); margin: 0 0 var(--arz-space-1); color: var(--arz-text); }
+.arz-auth__form .arz-auth__sub { color: var(--arz-text-muted); margin-bottom: var(--arz-space-5); }
+.arz-auth__form .form-control { min-height: 44px; }
+.arz-auth__form .btn-primary { min-height: 44px; }
+.arz-auth__form .input-group .input-group-text { background: var(--arz-surface); }
+.arz-auth__meta { margin-top: var(--arz-space-5); color: var(--arz-text-muted); font-size: var(--arz-text-xs); display: flex; justify-content: space-between; }
+html.dark-theme .arz-auth, html.dark-theme .arz-auth__panel { background: var(--arz-surface); }
+@media (max-width: 991.98px) {
+  .arz-auth { grid-template-columns: 1fr; }
+  .arz-auth__brand { padding: var(--arz-space-5); gap: var(--arz-space-5); }
+  .arz-auth__statement, .arz-auth__brand::after { display: none; }
+}
+
+/* ===================================================================
+   13. Command palette
+   =================================================================== */
+.arz-palette[hidden] { display: none; }
+.arz-palette { position: fixed; inset: 0; z-index: var(--arz-z-palette); display: grid; place-items: start center; padding-top: 12vh; background: rgb(15 36 39 / 0.45); }
+.arz-palette__dialog {
+  width: min(640px, calc(100vw - 32px));
+  background: var(--arz-surface); color: var(--arz-text);
+  border: 1px solid var(--arz-border); border-radius: var(--arz-radius-lg); box-shadow: var(--arz-shadow-3);
+  overflow: hidden; font-family: var(--arz-font-sans);
+}
+.arz-palette__search { display: flex; align-items: center; gap: var(--arz-space-3); padding: var(--arz-space-3) var(--arz-space-4); border-bottom: 1px solid var(--arz-border); }
+.arz-palette__search i { font-size: 20px; color: var(--arz-text-muted); }
+.arz-palette__input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--arz-text); font-size: var(--arz-text-md); min-height: 32px; }
+.arz-palette__list { max-height: min(60vh, 440px); overflow-y: auto; margin: 0; padding: 6px; list-style: none; }
+.arz-palette__group { padding: 10px 10px 4px; color: var(--arz-text-muted); font-size: var(--arz-text-2xs); font-weight: var(--arz-weight-semibold); letter-spacing: var(--arz-tracking-label); text-transform: uppercase; }
+.arz-palette__item { display: flex; align-items: center; gap: var(--arz-space-3); padding: 8px 10px; border-radius: var(--arz-radius-sm); cursor: pointer; color: var(--arz-text); }
+.arz-palette__item i { font-size: 18px; color: var(--arz-text-muted); width: 20px; text-align: center; }
+.arz-palette__item small { margin-inline-start: auto; color: var(--arz-text-muted); font-size: var(--arz-text-xs); }
+.arz-palette__item[aria-selected="true"] { background: var(--arz-surface-hover); box-shadow: inset 3px 0 0 var(--arz-saffron); }
+[dir="rtl"] .arz-palette__item[aria-selected="true"] { box-shadow: inset -3px 0 0 var(--arz-saffron); }
+.arz-palette__empty { padding: var(--arz-space-6) var(--arz-space-4); text-align: center; color: var(--arz-text-muted); }
+.arz-palette__foot { display: flex; gap: var(--arz-space-4); padding: 8px var(--arz-space-4); border-top: 1px solid var(--arz-border); background: var(--arz-surface-2); color: var(--arz-text-muted); font-size: var(--arz-text-xs); }
+
+/* ===================================================================
+   14. RTL refinements (Arabic)
+   =================================================================== */
+[dir="rtl"] body { font-family: var(--arz-font-sans); letter-spacing: 0; }
+[dir="rtl"] :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) { letter-spacing: 0; }
+[dir="rtl"] .arz-auth__title { letter-spacing: 0; }
+[dir="rtl"] .card-header .text-uppercase { letter-spacing: 0; }
+
+/* ===================================================================
+   15. Print — documents keep the tenant's own branding
+   =================================================================== */
+@media print {
+  .sidebar-wrapper, .topbar, .page-footer, .back-to-top, .arz-palette { display: none !important; }
+  .page-wrapper { margin: 0 !important; }
+  body { background: #fff !important; }
+}
