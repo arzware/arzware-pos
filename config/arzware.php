@@ -24,7 +24,7 @@ return [
 
     'url' => 'https://arzware.net/',
 
-    'support_email' => 'support@arzware.net',
+    'support_email' => 'team@arzware.net',
 
     /*
     |--------------------------------------------------------------------------

@@ -92,4 +92,4 @@ Set `APP_NAME="Arzware POS"` in `.env` (e-mail templates use it).
 
 ---
 
-© Arzware — Beirut. [arzware.net](https://arzware.net/) · support@arzware.net
+© Arzware — Beirut. [arzware.net](https://arzware.net/) · team@arzware.net
