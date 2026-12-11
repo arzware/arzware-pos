@@ -1,0 +1,3018 @@
+{
+    "DELETE _debugbar/cache/{key}/{tags?}": {
+        "guest": 404,
+        "nobody": 404
+    },
+    "DELETE transaction/close-cash/delete/{id}": {
+        "guest": 401,
+        "nobody": 200
+    },
+    "GET /": {
+        "guest": 302,
+        "admin": 302,
+        "cashier": 302,
+        "clerk": 302,
+        "nobody": 302
+    },
+    "GET _debugbar/assets/javascript": "not called (side effects on GET)",
+    "GET _debugbar/assets/stylesheets": "not called (side effects on GET)",
+    "GET _debugbar/clockwork/{id}": "not called (side effects on GET)",
+    "GET _debugbar/open": "not called (side effects on GET)",
+    "GET _debugbar/telescope/{id}": "not called (side effects on GET)",
+    "GET _ignition/health-check": {
+        "guest": 404,
+        "admin": 404,
+        "cashier": 404,
+        "clerk": 404,
+        "nobody": 404
+    },
+    "GET account/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET account/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET account/edit/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET account/group/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET account/group/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET account/group/edit/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET account/group/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET account/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET api/user": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET app/getimage/{image_name?}": {
+        "guest": 200,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET assigned-jobs/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET assigned-jobs/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET assigned-jobs/update/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET carrier/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET carrier/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET carrier/edit/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET carrier/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET company": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET company/getimage/{image_name?}": {
+        "guest": 302,
+        "admin": 302,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET company/signature/getimage/{image_name?}": {
+        "guest": 302,
+        "admin": 302,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET company/sponsers/getimage/{image_name?}": {
+        "guest": 302,
+        "admin": 302,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET confirm-password": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 500,
+        "clerk": 500,
+        "nobody": 500
+    },
+    "GET currency/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET currency/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET currency/edit/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET currency/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET customer/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET customer/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET customer/edit/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET customer/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET customize/edit": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET dashboard": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET download-contact-sheet": {
+        "guest": 404,
+        "admin": 404,
+        "cashier": 404,
+        "clerk": 404,
+        "nobody": 404
+    },
+    "GET download-item-sheet": {
+        "guest": 404,
+        "admin": 404,
+        "cashier": 404,
+        "clerk": 404,
+        "nobody": 404
+    },
+    "GET email/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET email/template/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET email/template/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET email/template/edit/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET email/template/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET expense/category/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET expense/category/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET expense/category/edit/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET expense/category/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET expense/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET expense/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET expense/edit/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET expense/expense-items-master/ajax/get-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET expense/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET expense/print/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET expense/subcategory/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET expense/subcategory/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET expense/subcategory/edit/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET expense/subcategory/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET fevicon/{image_name?}": {
+        "guest": 200,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET forgot-password": {
+        "guest": 200,
+        "admin": 302,
+        "cashier": 302,
+        "clerk": 302,
+        "nobody": 302
+    },
+    "GET import/items": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET import/party": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET install": "not called (side effects on GET)",
+    "GET install/database": "not called (side effects on GET)",
+    "GET install/environment": "not called (side effects on GET)",
+    "GET install/environment/wizard": "not called (side effects on GET)",
+    "GET install/final": "not called (side effects on GET)",
+    "GET install/permissions": "not called (side effects on GET)",
+    "GET install/requirements": "not called (side effects on GET)",
+    "GET item/ajax/get-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET item/ajax/pos/item-grid/get-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET item/batch/select2/ajax/get-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET item/batch/stock/ajax/get-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET item/brand/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET item/brand/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET item/brand/edit/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET item/brand/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET item/brand/select2/ajax/get-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET item/category/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET item/category/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET item/category/edit/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET item/category/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET item/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET item/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET item/edit/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET item/generate/barcode": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET item/generate/labels": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET item/getimage/thumbnail/{image_name?}": {
+        "guest": 302,
+        "admin": 302,
+        "cashier": 302,
+        "clerk": 302,
+        "nobody": 302
+    },
+    "GET item/getimage/{image_name?}": {
+        "guest": 302,
+        "admin": 302,
+        "cashier": 302,
+        "clerk": 302,
+        "nobody": 302
+    },
+    "GET item/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET item/low-stock-count": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET item/select2/ajax/get-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET item/serial/select2/ajax/get-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET item/serial/stock/ajax/get-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET item/transaction-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET item/transaction/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET language/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET language/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET language/edit/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET language/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET language/switch/{id}": "not called (side effects on GET)",
+    "GET login": {
+        "guest": 200,
+        "admin": 302,
+        "cashier": 302,
+        "clerk": 302,
+        "nobody": 302
+    },
+    "GET migrate/db": "not called (side effects on GET)",
+    "GET noimage": {
+        "guest": 200,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET order/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET order/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET order/edit/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET order/get_service_order_records": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 500,
+        "clerk": 500,
+        "nobody": 500
+    },
+    "GET order/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET order/payment/delete": "not called (side effects on GET)",
+    "GET order/receipt/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET order/timeline/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET party/ajax/get-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET party/due-payment/get-records/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET party/payment-delete/{id}": "not called (side effects on GET)",
+    "GET party/payment-history/{id}": {
+        "guest": 302,
+        "admin": 409,
+        "cashier": 409,
+        "clerk": 409,
+        "nobody": 409
+    },
+    "GET party/payment-receipt/pdf/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 500,
+        "clerk": 500,
+        "nobody": 500
+    },
+    "GET party/payment-receipt/print/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 500,
+        "clerk": 500,
+        "nobody": 500
+    },
+    "GET party/payment/{partyType}/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET party/transaction-list": {
+        "guest": 302,
+        "admin": 404,
+        "cashier": 404,
+        "clerk": 404,
+        "nobody": 404
+    },
+    "GET party/{partyType}/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET party/{partyType}/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET party/{partyType}/edit/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET party/{partyType}/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET party/{partyType}/transaction/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET payment-type/ajax/get-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET payment-type/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET payment-type/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET payment-type/edit/{id}": {
+        "guest": 302,
+        "admin": 403,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET payment-type/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET payment/in": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET payment/in/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET payment/out": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET payment/out/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET payment/purchase-bill/delete/{id}": "not called (side effects on GET)",
+    "GET payment/purchase-bill/get/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET payment/purchase-bill/history/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET payment/purchase-bill/pdf/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET payment/purchase-bill/print/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET payment/purchase-order/delete/{id}": "not called (side effects on GET)",
+    "GET payment/purchase-return/delete/{id}": "not called (side effects on GET)",
+    "GET payment/purchase-return/get/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET payment/purchase-return/history/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET payment/purchase-return/pdf/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET payment/purchase-return/print/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET payment/quotation/delete/{id}": "not called (side effects on GET)",
+    "GET payment/sale-invoice/delete/{id}": "not called (side effects on GET)",
+    "GET payment/sale-invoice/get/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET payment/sale-invoice/history/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET payment/sale-invoice/pdf/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET payment/sale-invoice/print/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET payment/sale-order/delete/{id}": "not called (side effects on GET)",
+    "GET payment/sale-return/delete/{id}": "not called (side effects on GET)",
+    "GET payment/sale-return/get/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET payment/sale-return/history/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET payment/sale-return/pdf/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET payment/sale-return/print/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET pos": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET pos/print/{id}": {
+        "guest": 302,
+        "admin": 404,
+        "cashier": 404,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET profile": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/bill/convert/{id}": {
+        "guest": 302,
+        "admin": 404,
+        "cashier": 403,
+        "clerk": 404,
+        "nobody": 403
+    },
+    "GET purchase/bill/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET purchase/bill/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET purchase/bill/details/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET purchase/bill/edit/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/bill/email/get-content/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET purchase/bill/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET purchase/bill/pdf/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET purchase/bill/print/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET purchase/bill/purchased-items/{partyId}/{itemId?}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET purchase/bill/sms/get-content/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET purchase/bill/thermal-print/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET purchase/order/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/order/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET purchase/order/details/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/order/edit/{id}": {
+        "guest": 302,
+        "admin": 404,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/order/email/get-content/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/order/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/order/pdf/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/order/print/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/order/sms/get-content/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/return/convert/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/return/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/return/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET purchase/return/details/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/return/edit/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/return/email/get-content/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/return/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/return/pdf/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/return/print/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET purchase/return/sms/get-content/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET quotation/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET quotation/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET quotation/details/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET quotation/edit/{id}": {
+        "guest": 302,
+        "admin": 404,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET quotation/email/get-content/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET quotation/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET quotation/pdf/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET quotation/print/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET quotation/sms/get-content/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET register": {
+        "guest": 200,
+        "admin": 302,
+        "cashier": 302,
+        "clerk": 302,
+        "nobody": 302
+    },
+    "GET report/account/balance-sheet": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/account/trial-balance": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/api/account-tree": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET report/customer/due": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/expense": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/expense/item": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/expense/payment": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/expired/item": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/gstr-1": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/gstr-2": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/item-transaction/batch": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/item-transaction/general": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/item-transaction/serial": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/job-status": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/order": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/order/payment": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/profit-and-loss": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/purchase": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/purchase/item": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/purchase/payment": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/reorder/item": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/sale": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/sale/item": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/sale/payment": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/stock-report/batch": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/stock-report/general": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/stock-report/serial": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/stock-transfer": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/stock-transfer/item": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/supplier/due": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/transaction/bank-statement": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET report/transaction/cashflow": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET reset-password/{token}": {
+        "guest": 200,
+        "admin": 302,
+        "cashier": 302,
+        "clerk": 302,
+        "nobody": 302
+    },
+    "GET role-and-permission/group/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET role-and-permission/group/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET role-and-permission/group/edit/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET role-and-permission/group/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET role-and-permission/permission/create": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET role-and-permission/permission/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET role-and-permission/permission/edit/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET role-and-permission/permission/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET role-and-permission/role/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET role-and-permission/role/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET role-and-permission/role/edit/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET role-and-permission/role/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/invoice/convert-quotation-to-sale/{id}": {
+        "guest": 302,
+        "admin": 404,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/invoice/convert/{id}": {
+        "guest": 302,
+        "admin": 404,
+        "cashier": 404,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/invoice/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/invoice/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET sale/invoice/details/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/invoice/edit/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/invoice/email/get-content/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/invoice/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/invoice/pdf/{invoiceFormat}/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/invoice/print/{invoiceFormat}/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/invoice/sms/get-content/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/invoice/sold-items/{partyId}/{itemId?}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET sale/order/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/order/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET sale/order/details/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/order/edit/{id}": {
+        "guest": 302,
+        "admin": 404,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/order/email/get-content/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/order/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/order/pdf/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/order/print/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/order/sms/get-content/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/return/convert/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/return/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/return/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET sale/return/details/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/return/edit/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/return/email/get-content/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/return/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/return/pdf/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/return/print/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sale/return/sms/get-content/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sanctum/csrf-cookie": "not called (side effects on GET)",
+    "GET schedule/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET schedule/edit/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET schedule/get_service_order_records": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 500,
+        "clerk": 500,
+        "nobody": 500
+    },
+    "GET schedule/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET service/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET service/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET service/edit/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET service/get_service_records": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 500,
+        "clerk": 500,
+        "nobody": 500
+    },
+    "GET service/getimage/{image_name?}": {
+        "guest": 302,
+        "admin": 302,
+        "cashier": 302,
+        "clerk": 302,
+        "nobody": 302
+    },
+    "GET service/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET service/noimage": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET settings/app-settings": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET settings/email/notification": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sms/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sms/template/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sms/template/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET sms/template/edit/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET sms/template/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET status-history/purchase-order/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET status-history/quotation/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET status-history/sale-order/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET stock-transfer/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET stock-transfer/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET stock-transfer/details/{id}": {
+        "guest": 302,
+        "admin": 404,
+        "cashier": 403,
+        "clerk": 404,
+        "nobody": 403
+    },
+    "GET stock-transfer/edit/{id}": {
+        "guest": 302,
+        "admin": 404,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET stock-transfer/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET stock-transfer/pdf/{id}": {
+        "guest": 302,
+        "admin": 404,
+        "cashier": 403,
+        "clerk": 404,
+        "nobody": 403
+    },
+    "GET stock-transfer/print/{id}": {
+        "guest": 302,
+        "admin": 404,
+        "cashier": 403,
+        "clerk": 404,
+        "nobody": 403
+    },
+    "GET tax/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET tax/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET tax/edit/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET tax/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET tenancy/assets/{path?}": {
+        "guest": 500,
+        "admin": 500,
+        "cashier": 500,
+        "clerk": 500,
+        "nobody": 500
+    },
+    "GET theme/switch/{theme_name}": "not called (side effects on GET)",
+    "GET transaction/apply-close-cash-print": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET transaction/bank/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET transaction/bank/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET transaction/cash/adjustment/get/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 500,
+        "clerk": 500,
+        "nobody": 500
+    },
+    "GET transaction/cash/close": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET transaction/cash/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET transaction/cash/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET transaction/cheque/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET transaction/cheque/details/get/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 500,
+        "clerk": 500,
+        "nobody": 500
+    },
+    "GET transaction/cheque/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET transaction/cheque/re-open/{id}": "not called (side effects on GET)",
+    "GET transaction/close-cash/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET transaction/close-cash/edit/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 500,
+        "clerk": 500,
+        "nobody": 500
+    },
+    "GET transaction/close/cash/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET transaction/get/cash-in-hand": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET transaction/print/list-close-cash/details/{id}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 500,
+        "clerk": 500,
+        "nobody": 500
+    },
+    "GET transaction/print/list-close-cash/{id}/{type?}": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 500,
+        "clerk": 500,
+        "nobody": 500
+    },
+    "GET transaction/transaction/close-cash-print": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET unit/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET unit/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET unit/edit/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET unit/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET update": "not called (side effects on GET)",
+    "GET update/database": "not called (side effects on GET)",
+    "GET update/final": "not called (side effects on GET)",
+    "GET update/overview": "not called (side effects on GET)",
+    "GET users/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET users/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET users/edit/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET users/getimage/{image_name?}": {
+        "guest": 302,
+        "admin": 302,
+        "cashier": 302,
+        "clerk": 302,
+        "nobody": 302
+    },
+    "GET users/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET users/noimage": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET verify-email": {
+        "guest": 302,
+        "admin": 500,
+        "cashier": 500,
+        "clerk": 500,
+        "nobody": 500
+    },
+    "GET verify-email/{id}/{hash}": {
+        "guest": 302,
+        "admin": 403,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET warehouse/create": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET warehouse/datatable-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "GET warehouse/edit/{id}": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 403,
+        "nobody": 403
+    },
+    "GET warehouse/list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 403,
+        "clerk": 200,
+        "nobody": 403
+    },
+    "GET warehouse/select2/ajax/get-list": {
+        "guest": 302,
+        "admin": 200,
+        "cashier": 200,
+        "clerk": 200,
+        "nobody": 200
+    },
+    "POST _ignition/execute-solution": {
+        "guest": 404,
+        "nobody": 404
+    },
+    "POST _ignition/update-config": {
+        "guest": 404,
+        "nobody": 404
+    },
+    "POST account/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST account/group/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST account/group/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST account/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST carrier/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST carrier/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST company/general/update": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST company/item/update": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST company/module/update": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST company/prefix/update": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST company/print/update": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST company/update": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST confirm-password": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST currency/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST currency/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST customer/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST customer/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST email/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST email/send": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST email/template/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST email/verification-notification": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST expense/category/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST expense/category/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST expense/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST expense/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST expense/subcategory/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST expense/subcategory/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST forgot-password": {
+        "guest": 422,
+        "nobody": 302
+    },
+    "POST import/items/upload": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST import/party/upload": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST install/environment/saveWizard": {
+        "guest": 302,
+        "nobody": 302
+    },
+    "POST item/brand/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST item/brand/store": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST item/category/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST item/category/store": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST item/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST item/store": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST language/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST language/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST login": {
+        "guest": 422,
+        "nobody": 302
+    },
+    "POST logout": {
+        "guest": 401,
+        "nobody": 302
+    },
+    "POST order/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST order/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST party/delete": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST party/payment/store": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST party/store": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST payment-type/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST payment-type/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST payment/purchase-bill/store": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST payment/purchase-return/store": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST payment/sale-invoice/store": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST payment/sale-return/store": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST pos/save-sorting-preference": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST purchase/bill/convert-to/purchase/save": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST purchase/bill/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST purchase/bill/store": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST purchase/order/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST purchase/order/store": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST purchase/return/convert-from/purchase-bill/save": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST purchase/return/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST purchase/return/store": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST quotation/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST quotation/store": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST register": {
+        "guest": 422,
+        "nobody": 302
+    },
+    "POST report/account/balance-sheet/get-records": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST report/account/trial-balance/get-records": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST report/customer/due/get-records": {
+        "guest": 401,
+        "nobody": 200
+    },
+    "POST report/expense/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/expense/item/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/expense/payment/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/expired/item/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/gstr-1/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/gstr-2/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/item-transaction/batch/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/item-transaction/general/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/item-transaction/serial/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/job-status/get-records": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST report/order/get-orders": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST report/order/payment/get-records": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST report/profit-and-loss/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/purchase/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/purchase/item/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/purchase/payment/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/reorder/item/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/sale/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/sale/item/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/sale/payment/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/stock-report/batch/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/stock-report/general/get-records": {
+        "guest": 401,
+        "nobody": 200
+    },
+    "POST report/stock-report/serial/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/stock-transfer/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/stock-transfer/item/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/supplier/due/get-records": {
+        "guest": 401,
+        "nobody": 200
+    },
+    "POST report/transaction/bank-statement/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST report/transaction/cashflow/get-records": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST reset-password": {
+        "guest": 422,
+        "nobody": 302
+    },
+    "POST role-and-permission/group/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST role-and-permission/group/store": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST role-and-permission/permission/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST role-and-permission/permission/store": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST role-and-permission/role/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST role-and-permission/role/store": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST sale/invoice/convert-to/sale/save": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST sale/invoice/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST sale/invoice/store": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST sale/invoice/update-status": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST sale/order/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST sale/order/store": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST sale/return/convert-from/sale-bill/save": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST sale/return/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST sale/return/store": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "POST service/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST service/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST settings/app/clear-log": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST settings/app/clear_cache": "not called (rewrites server caches)",
+    "POST settings/app/store": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST settings/app/store_logo": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST settings/database/backup": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST settings/sms/twilio/store": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST settings/sms/vonage/store": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST settings/smtp/store": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST sms/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST sms/send": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST sms/template/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST stock-transfer/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST stock-transfer/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST tax/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST tax/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST transaction/cash/store": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST transaction/cheque/store": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "POST transaction/close-cash/insert": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST transaction/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST unit/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST unit/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "POST users/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST users/store": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST warehouse/delete": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "POST warehouse/store": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT account/group/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT account/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT assigned-jobs/update": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "PUT carrier/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT currency/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT customer/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT customize/update": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "PUT email/template/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT expense/category/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT expense/subcategory/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT expense/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT item/brand/update": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "PUT item/category/update": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "PUT item/update": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "PUT language/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT order/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT party/update": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "PUT password": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT payment-type/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT profile/password": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "PUT profile/update": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "PUT purchase/bill/update": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "PUT purchase/order/update": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "PUT purchase/return/update": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "PUT quotation/update": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "PUT role-and-permission/group/update": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "PUT role-and-permission/permission/update": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "PUT role-and-permission/role/update": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "PUT sale/invoice/update": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "PUT sale/order/update": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "PUT sale/return/update": {
+        "guest": 401,
+        "nobody": 500
+    },
+    "PUT schedule/update": {
+        "guest": 401,
+        "nobody": 409
+    },
+    "PUT service/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT sms/template/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT stock-transfer/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT tax/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT transaction/close-cash/update/{id}": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT unit/update": {
+        "guest": 401,
+        "nobody": 422
+    },
+    "PUT users/update": {
+        "guest": 401,
+        "nobody": 403
+    },
+    "PUT warehouse/update": {
+        "guest": 401,
+        "nobody": 422
+    }
+}

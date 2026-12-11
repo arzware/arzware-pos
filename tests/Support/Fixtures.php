@@ -150,3 +150,27 @@ function fxCafe(): array
         'croissant' => fxItem('CROI', 'Croissant', '2.50', '0.90', '24', $vat),
     ];
 }
+
+/**
+ * One document of each kind (purchase bill, sale, sale return, purchase return)
+ * so routes that take an {id} reach a real record.
+ *
+ * @return array{purchase:int, sale:int, sale_return:int, purchase_return:int}
+ */
+function fxDocuments(array $c): array
+{
+    $line = fn (int $item, string $price, string $total) => ['item' => $item, 'qty' => '1', 'price' => $price, 'discount' => '0', 'discount_type' => 'percentage', 'discount_amount' => '0', 'tax' => $c['vat'], 'tax_type' => 'exclusive', 'tax_amount' => number_format((float) $total - (float) $price, 2, '.', ''), 'total' => $total];
+    $head = fn (string $dateField, string $prefix, int $party, string $total) => ['operation' => 'save', 'party_id' => $party, $dateField => fxToday(), 'prefix_code' => $prefix, 'count_id' => 1, 'reference_no' => null, 'note' => null, 'round_off' => '0', 'grand_total' => $total];
+
+    fxPost('POST', '/purchase/bill/store', $head('purchase_date', 'PB/', $c['supplier'], '16.65') + ['shipping_charge' => '0'] + fxRows([$line($c['beans'], '15.00', '16.65')], [['amount' => '16.65', 'type' => 1]], 'purchase_price'));
+    fxPost('POST', '/sale/invoice/store', $head('sale_date', 'SL/', $c['office'], '27.75') + fxRows([$line($c['beans'], '25.00', '27.75')], [['amount' => '27.75', 'type' => 1]], 'sale_price'));
+    fxPost('POST', '/sale/return/store', $head('return_date', 'SR/', $c['office'], '27.75') + fxRows([$line($c['beans'], '25.00', '27.75')], [['amount' => '27.75', 'type' => 1]], 'sale_price'));
+    fxPost('POST', '/purchase/return/store', $head('return_date', 'PR/', $c['supplier'], '1.33') + fxRows([$line($c['milk'], '1.20', '1.33')], [['amount' => '1.33', 'type' => 1]], 'purchase_price'));
+
+    return [
+        'purchase' => (int) DB::table('purchases')->value('id'),
+        'sale' => (int) DB::table('sales')->value('id'),
+        'sale_return' => (int) DB::table('sale_return')->value('id'),
+        'purchase_return' => (int) DB::table('purchase_return')->value('id'),
+    ];
+}

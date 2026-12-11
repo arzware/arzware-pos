@@ -5,18 +5,20 @@
     @endif
 
     @php
-    function renderOptions($group, $indent = 0, $selected) {
+    if (! function_exists('arzAccountGroupDropdownOptions')) {
+    function arzAccountGroupDropdownOptions($group, $indent = 0, $selected) {
         $showArrow = ($indent!=0) ? ' &#8627; ' : '';
         $selectedId = ($selected == $group->id) ? 'selected' : '';
         echo '<option value="' . $group->id . '" '.$selectedId.'>' . str_repeat('&nbsp;', $indent * 4) . $showArrow . $group->name . '</option>';
         if ($group->children->isNotEmpty()) {
             foreach ($group->children as $child) {
-                renderOptions($child, $indent + 1, $selected);
+                arzAccountGroupDropdownOptions($child, $indent + 1, $selected);
             }
         }
     }
+    }
     foreach ($groups as $group){
-        renderOptions($group, 0, $selected);
+        arzAccountGroupDropdownOptions($group, 0, $selected);
     }
     @endphp
 </select>

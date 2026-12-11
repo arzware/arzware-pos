@@ -94,7 +94,8 @@
 
                                                         @php
 
-                                                            function renderOptions($group, $indent = 0, $allAccounts, $treeRowId, $childOf = null) {
+                                                            if (! function_exists('arzBalanceSheetGroupRows')) {
+                                                            function arzBalanceSheetGroupRows($group, $indent = 0, $allAccounts, $treeRowId, $childOf = null) {
                                                                 //$showArrow = ($indent!=0) ? ' &nbsp;&nbsp; ' : '';
 
                                                                 $childOfClas = $childOf ? 'treegrid-parent-'.$childOf : '';
@@ -139,9 +140,10 @@
 
                                                                 if ($group->children->isNotEmpty()) {
                                                                     foreach ($group->children as $child) {
-                                                                        renderOptions($child, $indent + 1, $allAccounts, $treeRowId++, $childOf = $parentTreeID);
+                                                                        arzBalanceSheetGroupRows($child, $indent + 1, $allAccounts, $treeRowId++, $childOf = $parentTreeID);
                                                                     }
                                                                 }
+                                                            }
                                                             }
 
                                                         @endphp
@@ -150,7 +152,7 @@
                                                                 <table class="table table-bordered table-hover assetTree">
                                                                        @php
                                                                                     foreach ($assetGroups as $group){
-                                                                                        renderOptions($group, 0, $allAccounts, $treeRowId = 1);
+                                                                                        arzBalanceSheetGroupRows($group, 0, $allAccounts, $treeRowId = 1);
                                                                                     }
                                                                         @endphp
                                                                 </table>
@@ -160,7 +162,7 @@
 
                                                                         @php
                                                                                     foreach ($equityLiabilityGroups as $group){
-                                                                                        renderOptions($group, 0, $allAccounts, $treeRowId = 1);
+                                                                                        arzBalanceSheetGroupRows($group, 0, $allAccounts, $treeRowId = 1);
                                                                                     }
                                                                         @endphp
 

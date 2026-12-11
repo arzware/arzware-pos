@@ -176,3 +176,13 @@ it('keeps a saved Arabic choice', function () {
         ->assertSee('lang="ar"', false)
         ->assertSee('dir="rtl"', false);
 });
+
+it('renders the account pages one after another in the same process', function () {
+    // Three views used to declare the same global function renderOptions():
+    // rendering two of them in one PHP process was a fatal error.
+    $this->actingAs(arzAdmin());
+
+    foreach (['/account/group/create', '/account/create', '/report/account/balance-sheet', '/account/group/create'] as $uri) {
+        $this->get($uri)->assertOk();
+    }
+});
