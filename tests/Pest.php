@@ -21,6 +21,8 @@ uses(TestCase::class, RefreshDatabase::class)->in('Feature');
 // legacy migrations cannot be rolled back — see docs/AUDIT.md.)
 uses(TestCase::class, RefreshDatabase::class)->in('Arzware');
 
+require_once __DIR__.'/Support/Fixtures.php';
+
 /*
 |--------------------------------------------------------------------------
 | Expectations

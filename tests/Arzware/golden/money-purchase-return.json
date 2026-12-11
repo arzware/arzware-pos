@@ -1,0 +1,151 @@
+{
+    "documents": {
+        "Sale": [],
+        "Purchase": [],
+        "SaleReturn": [],
+        "PurchaseReturn": [
+            {
+                "code": "PR/1",
+                "party": "supplier:Bekaa Roasters",
+                "round_off": "0.0000",
+                "grand_total": "6.6600",
+                "paid_amount": "6.6600",
+                "exchange_rate": "1.0000"
+            }
+        ]
+    },
+    "item_lines": [
+        {
+            "document": "ItemOpening",
+            "unique_code": "ITEM_OPENING",
+            "item": "BEANS",
+            "warehouse": "Main",
+            "quantity": "10.0000",
+            "unit_price": "0.0000",
+            "mrp": "0.0000",
+            "discount": "0.0000",
+            "discount_type": "percentage",
+            "discount_amount": "0.0000",
+            "tax": "VAT 11%",
+            "tax_type": "exclusive",
+            "tax_amount": "0.0000",
+            "charge_amount": "0.0000",
+            "total": "0.0000"
+        },
+        {
+            "document": "ItemOpening",
+            "unique_code": "ITEM_OPENING",
+            "item": "MILK",
+            "warehouse": "Main",
+            "quantity": "40.0000",
+            "unit_price": "0.0000",
+            "mrp": "0.0000",
+            "discount": "0.0000",
+            "discount_type": "percentage",
+            "discount_amount": "0.0000",
+            "tax": "VAT 11%",
+            "tax_type": "exclusive",
+            "tax_amount": "0.0000",
+            "charge_amount": "0.0000",
+            "total": "0.0000"
+        },
+        {
+            "document": "ItemOpening",
+            "unique_code": "ITEM_OPENING",
+            "item": "CROI",
+            "warehouse": "Main",
+            "quantity": "24.0000",
+            "unit_price": "0.0000",
+            "mrp": "0.0000",
+            "discount": "0.0000",
+            "discount_type": "percentage",
+            "discount_amount": "0.0000",
+            "tax": "VAT 11%",
+            "tax_type": "exclusive",
+            "tax_amount": "0.0000",
+            "charge_amount": "0.0000",
+            "total": "0.0000"
+        },
+        {
+            "document": "PurchaseReturn:PR/1",
+            "unique_code": "PURCHASE_RETURN",
+            "item": "MILK",
+            "warehouse": "Main",
+            "quantity": "5.0000",
+            "unit_price": "1.2000",
+            "mrp": "0.0000",
+            "discount": "0.0000",
+            "discount_type": "percentage",
+            "discount_amount": "0.0000",
+            "tax": "VAT 11%",
+            "tax_type": "exclusive",
+            "tax_amount": "0.6600",
+            "charge_amount": "0.0000",
+            "total": "6.6600"
+        }
+    ],
+    "payments": [
+        {
+            "document": "PurchaseReturn:PR/1",
+            "amount": "6.6600",
+            "payment_type": "Cash",
+            "from": "INVOICE",
+            "note": "supplier refund"
+        }
+    ],
+    "stock": [
+        {
+            "item": "BEANS",
+            "warehouse": "Main",
+            "quantity": "10.0000"
+        },
+        {
+            "item": "MILK",
+            "warehouse": "Main",
+            "quantity": "35.0000"
+        },
+        {
+            "item": "CROI",
+            "warehouse": "Main",
+            "quantity": "24.0000"
+        }
+    ],
+    "items": [
+        {
+            "item": "BEANS",
+            "current_stock": "10.0000",
+            "sale_price": "25.0000",
+            "purchase_price": "0.0000"
+        },
+        {
+            "item": "CROI",
+            "current_stock": "24.0000",
+            "sale_price": "2.5000",
+            "purchase_price": "0.0000"
+        },
+        {
+            "item": "MILK",
+            "current_stock": "35.0000",
+            "sale_price": "2.0000",
+            "purchase_price": "0.0000"
+        }
+    ],
+    "parties": [
+        {
+            "party": "customer:Hamra Office",
+            "to_pay": "0.0000",
+            "to_receive": "0.0000"
+        },
+        {
+            "party": "customer:Walk-in Customer",
+            "to_pay": "0.0000",
+            "to_receive": "0.0000"
+        },
+        {
+            "party": "supplier:Bekaa Roasters",
+            "to_pay": "0.0000",
+            "to_receive": "0.0000"
+        }
+    ],
+    "accounts": []
+}
