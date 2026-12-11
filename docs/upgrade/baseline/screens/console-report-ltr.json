@@ -1,0 +1,22 @@
+{
+  "console_errors": {
+    "login": [],
+    "dashboard": [],
+    "pos": [],
+    "sales": [],
+    "items": [],
+    "purchase": [],
+    "report_sale": [],
+    "settings": []
+  },
+  "http": {
+    "login": 200,
+    "dashboard": 200,
+    "pos": 200,
+    "sales": 200,
+    "items": 200,
+    "purchase": 200,
+    "report_sale": 200,
+    "settings": 200
+  }
+}

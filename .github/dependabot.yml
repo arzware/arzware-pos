@@ -1,0 +1,33 @@
+version: 2
+updates:
+  # PHP packages. Minor and patch releases arrive grouped in one pull request;
+  # framework majors go through docs/UPGRADE.md, not through Dependabot.
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      php-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: laravel/framework
+        update-types: [version-update:semver-major]
+
+  # Front-end build tooling (Vite, Tailwind, PostCSS).
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  # Versions of the actions used by .github/workflows.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

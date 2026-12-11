@@ -9,7 +9,7 @@ use App\Models\CashAdjustment;
 use Illuminate\Support\Facades\DB;
 use App\Models\Sale\Sale;
 use App\Models\Expenses\Expense;
-use Barryvdh\DomPDF\Facade\Pdf;
+use Mpdf\Mpdf;
 
 class CloseCashController extends Controller
 {
@@ -254,7 +254,7 @@ class CloseCashController extends Controller
 
         // For PDF generation
         if ($type === 'pdf') {
-            $pdf = Pdf::loadView('print.list-close-cash.print-list-close-cash', [
+            $html = view('print.list-close-cash.print-list-close-cash', [
                 'closeCash' => $closeCash,
                 'formatNumber' => new class() {
                     public function formatWithPrecision($number, $precision = 2)
@@ -269,9 +269,21 @@ class CloseCashController extends Controller
                 },
                 'appDirection' => config('app.direction', 'ltr'),
                 'isPdf' => true
-            ]);
+            ])->render();
 
-            return $pdf->download("close-cash-{$id}.pdf");
+            // mPDF, like every other PDF in the product: DomPDF cannot shape
+            // Arabic (letters come out reversed and unjoined).
+            $mpdf = new Mpdf([
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+            ]);
+            $mpdf->WriteHTML($html);
+
+            return response($mpdf->Output('', 'S'), 200, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => "attachment; filename=\"close-cash-{$id}.pdf\"",
+            ]);
         }
 
         return view('print.list-close-cash.print-list-close-cash', [

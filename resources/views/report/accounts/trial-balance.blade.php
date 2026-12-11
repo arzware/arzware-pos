@@ -2,9 +2,8 @@
 @section('title', __('account.balance_sheet'))
     
     @section('css')
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.3.11/themes/default/style.min.css" />
 
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-treegrid/0.2.0/css/jquery.treegrid.min.css">
+        <link href="{{ versionedAsset('assets/plugins/jquery-treegrid/css/jquery.treegrid.css') }}" rel="stylesheet" />
 
 <style>
     .tree {
@@ -140,9 +139,8 @@
     <script src="{{ versionedAsset('custom/js/accounts/balance-sheet-report.js') }}"></script>
 
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-treegrid/0.2.0/js/jquery.treegrid.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.3.11/jstree.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/linways/table-to-excel@v1.0.4/dist/tableToExcel.js"></script>
+    <script src="{{ versionedAsset('assets/plugins/jquery-treegrid/js/jquery.treegrid.min.js') }}"></script>
+    <script src="{{ versionedAsset('arzware/vendor/table-to-excel/tableToExcel.js') }}"></script>
 
     <script type="text/javascript">
             $(function() {

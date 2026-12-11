@@ -82,6 +82,7 @@ Set `APP_NAME="Arzware POS"` in `.env` (e-mail templates use it).
 | [`docs/AUDIT.md`](docs/AUDIT.md) | Discovery: architecture, module inventory, findings with evidence and severity |
 | [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md) | Brand sources, tokens, typography, components, accessibility checks |
 | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Install, upgrade, verification and rollback |
+| [`docs/UPGRADE.md`](docs/UPGRADE.md) | Laravel 10 → 13 plan, safety net, decisions, phase status |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Every change in this modernisation, file by file |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Completed, partial, blocked and proposed work |
 | [`docs/LICENSING.md`](docs/LICENSING.md) | Third-party components and licence obligations (internal) |

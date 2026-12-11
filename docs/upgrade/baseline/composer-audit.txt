@@ -1,0 +1,2 @@
+composer audit: NOT RUN. This session's network refuses repo.packagist.org (CONNECT 403),
+so the advisory database cannot be reached. Run it on CI or after Packagist is allowed.

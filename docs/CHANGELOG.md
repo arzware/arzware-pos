@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-11 — Upgrade groundwork (branch `upgrade/laravel-13`)
+
+Laravel 10 → 13 is planned and protected by tests; the Composer phases wait for Packagist access and the host's PHP version. Details: [`UPGRADE.md`](UPGRADE.md).
+
+- **Baseline** recorded: versions, routes, views, test results, npm audit, 40 screenshots with sample data (`docs/upgrade/baseline/`).
+- **Safety net:** money regression tests (9 scenarios, golden files), permission matrix (every route × 5 actors), route snapshot, query budget, migration check script, browser crawler of 124 pages, PDF renderer, demo-data tool. Whole suite: 72 tests, green (was 20 failing out of 42).
+- **Fixed:** the factory and legacy Breeze tests (F-23); three views declaring the same global function (fatal in long-running processes); the close-cash PDF moved from DomPDF (unreadable Arabic) to mPDF; trial balance and balance sheet no longer load libraries from CDNs.
+- **Front end:** 20 unused libraries and 4 dead template scripts removed (`public/assets/plugins` 11.4 MB → 4.8 MB); jVectorMap and perfect-scrollbar no longer loaded on every page; Vite 8; npm advisories 19 → 0.
+- **CI** (GitHub Actions) and **Dependabot** added; Larastan configuration ready.
+- **Recorded:** F-29 refined, F-33 (data endpoints without permission checks), F-34 (pages answering 500), F-35 (invoice numbers restart after a cash close), F-32 (11th back-office invoice refused).
+
 ## 2026-12-11 — Security: permission checks on user and role management
 
 - **Critical (F-27):** the save endpoints for users, roles, permissions and permission groups had no server-side permission check, so any signed-in user could give themselves the Admin role (`PUT /users/update`) or grant their own role any permission (`PUT /role-and-permission/role/update`). Both were reproduced (HTTP 200). The 8 endpoints now require the permission of their page: `user.create`, `user.edit`, `role.create`, `role.edit`, `permission.create`, `permission.edit`, `permission.group.create`, `permission.group.edit`. The `permission.*` permissions are not seeded, so permission management stays with the Admin role, as its pages already did.

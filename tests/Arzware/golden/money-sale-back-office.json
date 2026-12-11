@@ -1,0 +1,169 @@
+{
+    "documents": {
+        "Sale": [
+            {
+                "code": "SL/1",
+                "party": "customer:Hamra Office",
+                "round_off": "-0.3900",
+                "grand_total": "112.0000",
+                "paid_amount": "50.0000",
+                "exchange_rate": "1.0000",
+                "invoice_status": "pending"
+            }
+        ],
+        "Purchase": [],
+        "SaleReturn": [],
+        "PurchaseReturn": []
+    },
+    "item_lines": [
+        {
+            "document": "ItemOpening",
+            "unique_code": "ITEM_OPENING",
+            "item": "BEANS",
+            "warehouse": "Main",
+            "quantity": "10.0000",
+            "unit_price": "0.0000",
+            "mrp": "0.0000",
+            "discount": "0.0000",
+            "discount_type": "percentage",
+            "discount_amount": "0.0000",
+            "tax": "VAT 11%",
+            "tax_type": "exclusive",
+            "tax_amount": "0.0000",
+            "charge_amount": "0.0000",
+            "total": "0.0000"
+        },
+        {
+            "document": "ItemOpening",
+            "unique_code": "ITEM_OPENING",
+            "item": "MILK",
+            "warehouse": "Main",
+            "quantity": "40.0000",
+            "unit_price": "0.0000",
+            "mrp": "0.0000",
+            "discount": "0.0000",
+            "discount_type": "percentage",
+            "discount_amount": "0.0000",
+            "tax": "VAT 11%",
+            "tax_type": "exclusive",
+            "tax_amount": "0.0000",
+            "charge_amount": "0.0000",
+            "total": "0.0000"
+        },
+        {
+            "document": "ItemOpening",
+            "unique_code": "ITEM_OPENING",
+            "item": "CROI",
+            "warehouse": "Main",
+            "quantity": "24.0000",
+            "unit_price": "0.0000",
+            "mrp": "0.0000",
+            "discount": "0.0000",
+            "discount_type": "percentage",
+            "discount_amount": "0.0000",
+            "tax": "VAT 11%",
+            "tax_type": "exclusive",
+            "tax_amount": "0.0000",
+            "charge_amount": "0.0000",
+            "total": "0.0000"
+        },
+        {
+            "document": "Sale:SL/1",
+            "unique_code": "SALE",
+            "item": "BEANS",
+            "warehouse": "Main",
+            "quantity": "3.0000",
+            "unit_price": "25.0000",
+            "mrp": "0.0000",
+            "discount": "5.0000",
+            "discount_type": "percentage",
+            "discount_amount": "3.7500",
+            "tax": "VAT 11%",
+            "tax_type": "exclusive",
+            "tax_amount": "7.8400",
+            "charge_amount": "0.0000",
+            "total": "79.0900"
+        },
+        {
+            "document": "Sale:SL/1",
+            "unique_code": "SALE",
+            "item": "CROI",
+            "warehouse": "Main",
+            "quantity": "12.0000",
+            "unit_price": "2.5000",
+            "mrp": "0.0000",
+            "discount": "0.0000",
+            "discount_type": "percentage",
+            "discount_amount": "0.0000",
+            "tax": "VAT 11%",
+            "tax_type": "exclusive",
+            "tax_amount": "3.3000",
+            "charge_amount": "0.0000",
+            "total": "33.3000"
+        }
+    ],
+    "payments": [
+        {
+            "document": "Sale:SL/1",
+            "amount": "50.0000",
+            "payment_type": "Cash",
+            "from": "INVOICE",
+            "note": "deposit"
+        }
+    ],
+    "stock": [
+        {
+            "item": "BEANS",
+            "warehouse": "Main",
+            "quantity": "7.0000"
+        },
+        {
+            "item": "MILK",
+            "warehouse": "Main",
+            "quantity": "40.0000"
+        },
+        {
+            "item": "CROI",
+            "warehouse": "Main",
+            "quantity": "12.0000"
+        }
+    ],
+    "items": [
+        {
+            "item": "BEANS",
+            "current_stock": "7.0000",
+            "sale_price": "25.0000",
+            "purchase_price": "0.0000"
+        },
+        {
+            "item": "CROI",
+            "current_stock": "12.0000",
+            "sale_price": "2.5000",
+            "purchase_price": "0.0000"
+        },
+        {
+            "item": "MILK",
+            "current_stock": "40.0000",
+            "sale_price": "2.0000",
+            "purchase_price": "0.0000"
+        }
+    ],
+    "parties": [
+        {
+            "party": "customer:Hamra Office",
+            "to_pay": "0.0000",
+            "to_receive": "0.0000"
+        },
+        {
+            "party": "customer:Walk-in Customer",
+            "to_pay": "0.0000",
+            "to_receive": "0.0000"
+        },
+        {
+            "party": "supplier:Bekaa Roasters",
+            "to_pay": "0.0000",
+            "to_receive": "0.0000"
+        }
+    ],
+    "accounts": []
+}

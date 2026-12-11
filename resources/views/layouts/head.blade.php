@@ -12,9 +12,7 @@
 	<link rel="icon" href='{{ url("/fevicon/" . $fevicon) }}' type="image/png" />
 	<link rel="apple-touch-icon" href="{{ asset(config('arzware.assets.apple_touch_icon')) }}">
 	<!--plugins-->
-	<link href="{{ versionedAsset('assets/plugins/vectormap/jquery-jvectormap-2.0.2.css') }}" rel="stylesheet" />
 	<link href="{{ versionedAsset('assets/plugins/simplebar/css/simplebar.css') }}" rel="stylesheet" />
-	<link href="{{ versionedAsset('assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css') }}" rel="stylesheet" />
 	<link href="{{ versionedAsset('assets/plugins/metismenu/css/metisMenu.min.css') }}" rel="stylesheet" />
 	<!-- Select2 -->
 	<link rel="stylesheet" href="{{ versionedAsset('custom/libraries/select2-theme/select2-4.1.0-rc.0/dist/css/select2.min.css') }}">

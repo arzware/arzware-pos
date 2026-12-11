@@ -1,0 +1,12 @@
+# Larastan (static analysis). Used once larastan/larastan is installed
+# (Composer phase, docs/UPGRADE.md):
+#   composer require --dev larastan/larastan
+#   vendor/bin/phpstan analyse --generate-baseline   # accept today's findings once
+# CI then fails only on new problems.
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app/
+    level: 5
